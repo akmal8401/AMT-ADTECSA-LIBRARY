@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AMT ADTECSA LIBRARY</title>
-  <!-- Font Awesome (professional icons) -->
+  <title>AMT ADTECSA LIBRARY · Future Tech</title>
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <!-- Google Font: Inter for corporate feel -->
+  <!-- Google Font: Inter -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
   <style>
-    /* ----- RESET & BASE ----- */
+    /* ----- RESET & BASE (DARK NAVY + ORANGE VIBE) ----- */
     * {
       margin: 0;
       padding: 0;
@@ -17,27 +17,106 @@
     }
     body {
       font-family: 'Inter', sans-serif;
-      background: #0a1628; /* dark navy base */
+      background: #0a1628;
       color: #eef3f8;
       line-height: 1.5;
       min-height: 100vh;
-      /* subtle aircraft silhouette background (CSS-only) */
-      background-image:
-        radial-gradient(circle at 10% 20%, rgba(243, 156, 18, 0.03) 0%, transparent 50%),
-        radial-gradient(circle at 90% 80%, rgba(243, 156, 18, 0.04) 0%, transparent 50%),
-        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23f39c12' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-      background-repeat: repeat, repeat, repeat;
-      background-size: auto, auto, 80px 80px;
-      background-blend-mode: overlay;
+      overflow-x: hidden;
     }
     .container {
       max-width: 1400px;
       margin: 0 auto;
       padding: 0 24px;
+      position: relative;
+      z-index: 2;
     }
     a {
       text-decoration: none;
       color: inherit;
+    }
+
+    /* ----- ANIMATED BACKGROUND: ORANGE CIRCUIT LINES + AIRCRAFT SILHOUETTE ----- */
+    .bg-animation {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      background: #0a1628;
+    }
+    /* aircraft silhouette (subtle, large) */
+    .bg-animation::before {
+      content: "✈";
+      position: absolute;
+      right: 2%;
+      bottom: 5%;
+      font-size: 30rem;
+      color: #f39c12;
+      opacity: 0.04;
+      transform: rotate(-8deg);
+      pointer-events: none;
+    }
+    /* moving orange light lines (circuit-board style) */
+    .circuit-line {
+      position: absolute;
+      background: linear-gradient(90deg, transparent, rgba(243, 156, 18, 0.6), transparent);
+      height: 2px;
+      width: 100%;
+      animation: moveLine 6s linear infinite;
+      opacity: 0.3;
+      filter: blur(1px);
+    }
+    .circuit-line:nth-child(1) { top: 15%; animation-duration: 8s; width: 70%; left: -10%; }
+    .circuit-line:nth-child(2) { top: 45%; animation-duration: 5s; width: 50%; left: 30%; }
+    .circuit-line:nth-child(3) { top: 75%; animation-duration: 7s; width: 80%; left: -20%; }
+    .circuit-line:nth-child(4) { top: 30%; animation-duration: 9s; width: 60%; left: 40%; }
+    .circuit-line:nth-child(5) { top: 65%; animation-duration: 4.5s; width: 55%; left: 10%; }
+    /* vertical lines */
+    .circuit-line-vert {
+      position: absolute;
+      background: linear-gradient(180deg, transparent, rgba(243, 156, 18, 0.5), transparent);
+      width: 2px;
+      height: 100%;
+      animation: moveLineVert 7s linear infinite;
+      opacity: 0.2;
+      filter: blur(1px);
+    }
+    .circuit-line-vert:nth-child(6) { left: 20%; animation-duration: 6s; }
+    .circuit-line-vert:nth-child(7) { left: 50%; animation-duration: 8s; }
+    .circuit-line-vert:nth-child(8) { left: 80%; animation-duration: 5s; }
+
+    /* dots (glowing nodes) */
+    .glow-dot {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #f39c12;
+      border-radius: 50%;
+      box-shadow: 0 0 20px #f39c12;
+      animation: pulseDot 3s ease-in-out infinite;
+      opacity: 0.3;
+    }
+    .glow-dot:nth-child(9) { top: 25%; left: 10%; animation-delay: 0.2s; }
+    .glow-dot:nth-child(10) { top: 55%; left: 75%; animation-delay: 1s; }
+    .glow-dot:nth-child(11) { top: 80%; left: 30%; animation-delay: 1.8s; }
+    .glow-dot:nth-child(12) { top: 40%; left: 90%; animation-delay: 0.7s; }
+
+    @keyframes moveLine {
+      0% { transform: translateX(-100%); opacity: 0.1; }
+      50% { opacity: 0.5; }
+      100% { transform: translateX(100%); opacity: 0.1; }
+    }
+    @keyframes moveLineVert {
+      0% { transform: translateY(-100%); opacity: 0.1; }
+      50% { opacity: 0.4; }
+      100% { transform: translateY(100%); opacity: 0.1; }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.15; transform: scale(0.8); }
+      50% { opacity: 0.6; transform: scale(1.4); }
     }
 
     /* ----- SCROLLBAR ----- */
@@ -45,12 +124,13 @@
     ::-webkit-scrollbar-track { background: #142b44; }
     ::-webkit-scrollbar-thumb { background: #f39c12; border-radius: 6px; }
 
-    /* ----- NAVIGATION (corporate) ----- */
+    /* ----- NAVIGATION (glassmorphism) ----- */
     .navbar {
-      background: rgba(13, 31, 54, 0.92);
-      backdrop-filter: blur(6px);
+      background: rgba(13, 31, 54, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       padding: 12px 0;
-      border-bottom: 2px solid #f39c12;
+      border-bottom: 2px solid rgba(243, 156, 18, 0.4);
       display: flex;
       align-items: center;
       flex-wrap: wrap;
@@ -58,6 +138,7 @@
       position: sticky;
       top: 0;
       z-index: 100;
+      box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
     }
     .brand {
       display: flex;
@@ -67,17 +148,23 @@
     .brand i {
       font-size: 30px;
       color: #f39c12;
+      filter: drop-shadow(0 0 8px rgba(243, 156, 18, 0.3));
     }
     .brand h1 {
       font-size: 1.4rem;
       font-weight: 700;
       letter-spacing: -0.3px;
+      background: linear-gradient(135deg, #f39c12, #e67e22);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
     }
     .brand h1 small {
       display: block;
       font-size: 0.6rem;
       font-weight: 400;
       color: #8aaec9;
+      -webkit-text-fill-color: #8aaec9;
       letter-spacing: 0.5px;
     }
     .nav-links {
@@ -91,12 +178,26 @@
       color: #b8d0e5;
       padding: 6px 0;
       border-bottom: 2px solid transparent;
-      transition: 0.2s;
+      transition: 0.3s;
+      position: relative;
     }
-    .nav-links a:hover,
-    .nav-links a.active {
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #f39c12;
+      transition: 0.3s;
+      box-shadow: 0 0 10px #f39c12;
+    }
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+    .nav-links a:hover {
       color: #f39c12;
-      border-bottom-color: #f39c12;
     }
     .nav-right {
       display: flex;
@@ -104,7 +205,7 @@
       gap: 16px;
     }
     .profile-icon {
-      background: #1f3a57;
+      background: rgba(31, 58, 87, 0.6);
       border-radius: 50%;
       width: 38px;
       height: 38px;
@@ -113,6 +214,7 @@
       justify-content: center;
       color: #f39c12;
       font-size: 1.1rem;
+      border: 1px solid rgba(243, 156, 18, 0.2);
     }
     .btn-outline {
       background: transparent;
@@ -123,56 +225,49 @@
       font-weight: 600;
       font-size: 0.8rem;
       cursor: pointer;
-      transition: 0.2s;
+      transition: 0.3s;
+      box-shadow: 0 0 15px rgba(243, 156, 18, 0.1);
     }
     .btn-outline:hover {
       background: #f39c12;
       color: #0a1628;
+      box-shadow: 0 0 30px rgba(243, 156, 18, 0.3);
     }
 
-    /* ----- HERO (dark with accent) ----- */
+    /* ----- HERO (futuristic) ----- */
     .hero {
-      padding: 56px 0 40px;
-      background: linear-gradient(165deg, rgba(11, 26, 47, 0.9) 0%, rgba(20, 43, 68, 0.85) 100%);
-      border-bottom: 1px solid #1f3a57;
+      padding: 60px 0 44px;
       position: relative;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: "✈";
-      position: absolute;
-      right: 5%;
-      bottom: 10%;
-      font-size: 18rem;
-      color: #f39c12;
-      opacity: 0.04;
-      transform: rotate(-8deg);
-      pointer-events: none;
+      border-bottom: 1px solid rgba(31, 58, 87, 0.5);
+      background: radial-gradient(ellipse at 30% 50%, rgba(243, 156, 18, 0.05) 0%, transparent 70%);
     }
     .hero h2 {
-      font-size: 2.6rem;
+      font-size: 2.8rem;
       font-weight: 700;
       position: relative;
+      display: inline-block;
     }
     .hero h2 span {
       color: #f39c12;
+      text-shadow: 0 0 30px rgba(243, 156, 18, 0.2);
     }
     .hero p {
       color: #b0cce0;
       max-width: 600px;
-      margin: 12px 0 24px;
-      position: relative;
+      margin: 12px 0 28px;
+      font-size: 1.05rem;
+      opacity: 0.9;
     }
     .search-wrapper {
-      background: rgba(26, 47, 71, 0.9);
+      background: rgba(26, 47, 71, 0.7);
+      backdrop-filter: blur(8px);
       border-radius: 60px;
       padding: 4px 4px 4px 24px;
       display: flex;
       align-items: center;
-      max-width: 740px;
-      border: 1px solid #2d4a68;
-      backdrop-filter: blur(4px);
-      position: relative;
+      max-width: 780px;
+      border: 1px solid rgba(243, 156, 18, 0.2);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(243, 156, 18, 0.1);
     }
     .search-wrapper i {
       color: #f39c12;
@@ -192,61 +287,68 @@
       color: #7f9bb5;
     }
     .search-wrapper button {
-      background: #f39c12;
+      background: linear-gradient(135deg, #f39c12, #e67e22);
       border: none;
-      padding: 10px 28px;
+      padding: 10px 32px;
       border-radius: 40px;
       font-weight: 700;
       color: #0a1628;
       cursor: pointer;
-      transition: 0.2s;
+      transition: 0.3s;
+      box-shadow: 0 0 20px rgba(243, 156, 18, 0.2);
     }
     .search-wrapper button:hover {
-      background: #e08e0b;
+      transform: scale(1.02);
+      box-shadow: 0 0 40px rgba(243, 156, 18, 0.4);
     }
     .tag-cloud {
-      margin-top: 16px;
+      margin-top: 20px;
       display: flex;
       gap: 16px;
       flex-wrap: wrap;
       font-size: 0.85rem;
-      color: #8aaec9;
-      position: relative;
     }
     .tag-cloud span {
       cursor: pointer;
-      transition: 0.2s;
-      padding: 4px 0;
-      border-bottom: 1px dashed transparent;
+      transition: 0.3s;
+      padding: 4px 12px;
+      border-radius: 30px;
+      background: rgba(31, 58, 87, 0.3);
+      border: 1px solid rgba(243, 156, 18, 0.1);
+      backdrop-filter: blur(4px);
     }
     .tag-cloud span:hover {
       color: #f39c12;
-      border-bottom-color: #f39c12;
+      border-color: #f39c12;
+      box-shadow: 0 0 20px rgba(243, 156, 18, 0.15);
     }
 
     /* ----- SECTION TITLES ----- */
     .section-title {
       font-size: 1.5rem;
       font-weight: 600;
-      margin: 40px 0 20px;
+      margin: 44px 0 22px;
       display: flex;
       align-items: center;
       gap: 12px;
     }
     .section-title i {
       color: #f39c12;
+      filter: drop-shadow(0 0 8px rgba(243, 156, 18, 0.2));
     }
     .badge-drive {
-      background: #1a3a5a;
+      background: rgba(26, 58, 90, 0.6);
+      backdrop-filter: blur(4px);
       color: #f39c12;
       padding: 2px 16px;
       border-radius: 30px;
       font-size: 0.7rem;
       font-weight: 500;
       margin-left: 8px;
+      border: 1px solid rgba(243, 156, 18, 0.15);
     }
 
-    /* ----- QUICK ACCESS (small cards) ----- */
+    /* ----- QUICK ACCESS (glass cards) ----- */
     .quick-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -254,19 +356,21 @@
       margin-bottom: 16px;
     }
     .quick-card {
-      background: rgba(15, 35, 58, 0.85);
-      backdrop-filter: blur(4px);
+      background: rgba(15, 35, 58, 0.6);
+      backdrop-filter: blur(8px);
       border-radius: 14px;
       padding: 18px 12px;
       text-align: center;
-      border: 1px solid #1f3a57;
-      transition: 0.25s;
+      border: 1px solid rgba(31, 58, 87, 0.4);
+      transition: 0.3s;
       cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
     }
     .quick-card:hover {
-      background: #1a3450;
+      background: rgba(26, 52, 80, 0.8);
       border-color: #f39c12;
-      transform: translateY(-2px);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(243, 156, 18, 0.1);
     }
     .quick-card i {
       font-size: 1.8rem;
@@ -278,14 +382,14 @@
       font-weight: 600;
     }
     .quick-card .badge {
-      background: #1f3a57;
+      background: rgba(31, 58, 87, 0.5);
       padding: 1px 12px;
       border-radius: 30px;
       font-size: 0.65rem;
       color: #bdd8ee;
     }
 
-    /* ----- AIRCRAFT GRID (corporate cards) ----- */
+    /* ----- AIRCRAFT GRID (glassmorphism cards) ----- */
     .aircraft-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -293,15 +397,15 @@
       margin: 20px 0 40px;
     }
     .aircraft-card {
-      background: rgba(16, 39, 62, 0.85);
-      backdrop-filter: blur(4px);
+      background: rgba(16, 39, 62, 0.6);
+      backdrop-filter: blur(8px);
       border-radius: 18px;
       padding: 22px 20px 20px;
-      border: 1px solid #1f3a57;
-      transition: 0.3s;
+      border: 1px solid rgba(31, 58, 87, 0.4);
+      transition: 0.4s;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
       position: relative;
       overflow: hidden;
     }
@@ -316,9 +420,10 @@
       pointer-events: none;
     }
     .aircraft-card:hover {
-      transform: translateY(-4px);
+      transform: translateY(-6px);
       border-color: #f39c12;
-      box-shadow: 0 12px 32px rgba(243, 156, 18, 0.12);
+      box-shadow: 0 12px 48px rgba(243, 156, 18, 0.12);
+      background: rgba(20, 50, 78, 0.7);
     }
     .aircraft-card .top {
       display: flex;
@@ -332,6 +437,7 @@
       color: #f39c12;
       width: 44px;
       text-align: center;
+      filter: drop-shadow(0 0 10px rgba(243, 156, 18, 0.15));
     }
     .aircraft-card .info h4 {
       font-size: 1.1rem;
@@ -349,11 +455,12 @@
       position: relative;
     }
     .aircraft-card .meta span {
-      background: #1a3450;
+      background: rgba(26, 52, 80, 0.6);
       padding: 2px 12px;
       border-radius: 30px;
       font-size: 0.7rem;
       color: #bdd8ee;
+      border: 1px solid rgba(31, 58, 87, 0.3);
     }
     .aircraft-card .btn-drive {
       background: transparent;
@@ -364,7 +471,7 @@
       font-weight: 600;
       font-size: 0.85rem;
       text-align: center;
-      transition: 0.25s;
+      transition: 0.3s;
       cursor: pointer;
       margin-top: auto;
       display: flex;
@@ -372,13 +479,15 @@
       justify-content: center;
       gap: 8px;
       position: relative;
+      box-shadow: 0 0 15px rgba(243, 156, 18, 0.05);
     }
     .aircraft-card .btn-drive:hover {
       background: #f39c12;
       color: #0a1628;
+      box-shadow: 0 0 30px rgba(243, 156, 18, 0.3);
     }
 
-    /* ----- ATA CHAPTERS (compact) ----- */
+    /* ----- ATA CHAPTERS ----- */
     .ata-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
@@ -386,24 +495,26 @@
       margin-bottom: 40px;
     }
     .ata-item {
-      background: rgba(16, 39, 62, 0.85);
+      background: rgba(16, 39, 62, 0.6);
       backdrop-filter: blur(4px);
       padding: 10px 14px;
       border-radius: 12px;
       border-left: 3px solid #f39c12;
       font-size: 0.85rem;
-      transition: 0.2s;
+      transition: 0.3s;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
     }
     .ata-item strong {
       color: #f39c12;
     }
     .ata-item:hover {
-      background: #1a3450;
+      background: rgba(26, 52, 80, 0.8);
       transform: translateX(4px);
+      border-left-width: 5px;
     }
     .ata-item .count {
       color: #7f9bb5;
@@ -412,8 +523,8 @@
 
     /* ----- SEARCH RESULTS ----- */
     .result-card {
-      background: rgba(16, 39, 62, 0.9);
-      backdrop-filter: blur(4px);
+      background: rgba(16, 39, 62, 0.7);
+      backdrop-filter: blur(8px);
       border-radius: 16px;
       padding: 18px 22px;
       margin: 10px 0;
@@ -422,6 +533,7 @@
       justify-content: space-between;
       align-items: center;
       border-left: 4px solid #2ecc71;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
     }
     .result-card .doc-info h4 {
       font-weight: 600;
@@ -453,11 +565,12 @@
       border-radius: 30px;
       font-weight: 500;
       cursor: pointer;
-      transition: 0.2s;
+      transition: 0.3s;
     }
     .result-card .actions button:hover {
       background: #f39c12;
       color: #0a1628;
+      box-shadow: 0 0 20px rgba(243, 156, 18, 0.2);
     }
     .result-card .actions .open-btn {
       background: #f39c12;
@@ -468,17 +581,18 @@
       background: #e08e0b;
     }
 
-    /* ----- VIEWER (placeholder) ----- */
+    /* ----- VIEWER (glass) ----- */
     .viewer-placeholder {
-      background: rgba(13, 31, 54, 0.9);
-      backdrop-filter: blur(4px);
+      background: rgba(13, 31, 54, 0.7);
+      backdrop-filter: blur(8px);
       border-radius: 20px;
       padding: 40px 20px;
       text-align: center;
-      border: 2px solid #1f3a57;
+      border: 2px solid rgba(31, 58, 87, 0.4);
       margin: 20px 0 40px;
       position: relative;
       min-height: 300px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
     }
     .viewer-placeholder iframe {
       width: 100%;
@@ -492,28 +606,29 @@
       left: 10%;
       right: 10%;
       color: #f39c12;
-      opacity: 0.08;
+      opacity: 0.06;
       font-size: 2.2rem;
       font-weight: 700;
       pointer-events: none;
       transform: rotate(-10deg);
       text-align: center;
       letter-spacing: 3px;
-      text-shadow: 0 0 30px #000;
+      text-shadow: 0 0 40px #000;
     }
 
-    /* ----- ADMIN / FOOTER ----- */
+    /* ----- ADMIN / FOOTER (glass) ----- */
     .admin-panel {
-      background: rgba(13, 31, 54, 0.9);
-      backdrop-filter: blur(4px);
+      background: rgba(13, 31, 54, 0.7);
+      backdrop-filter: blur(8px);
       border-radius: 18px;
       padding: 18px 22px;
       margin: 20px 0;
-      border: 1px solid #1f3a57;
+      border: 1px solid rgba(31, 58, 87, 0.4);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
     }
     .admin-panel .left {
       display: flex;
@@ -542,20 +657,21 @@
       font-weight: 500;
       font-size: 0.8rem;
       cursor: pointer;
-      transition: 0.2s;
+      transition: 0.3s;
     }
     .admin-panel .actions button:hover {
       background: #f39c12;
       color: #0a1628;
+      box-shadow: 0 0 20px rgba(243, 156, 18, 0.15);
     }
 
     .watermark-notice {
       margin: 20px 0 40px;
       padding: 12px 18px;
-      background: rgba(26, 47, 71, 0.8);
+      background: rgba(26, 47, 71, 0.6);
       backdrop-filter: blur(4px);
       border-radius: 12px;
-      border: 1px dashed #f39c12;
+      border: 1px dashed rgba(243, 156, 18, 0.2);
       color: #f5d18b;
       font-size: 0.85rem;
       display: flex;
@@ -613,6 +729,24 @@
 <body>
 
   <!-- ============================================================
+  ANIMATED BACKGROUND
+  ============================================================ -->
+  <div class="bg-animation">
+    <div class="circuit-line"></div>
+    <div class="circuit-line"></div>
+    <div class="circuit-line"></div>
+    <div class="circuit-line"></div>
+    <div class="circuit-line"></div>
+    <div class="circuit-line-vert"></div>
+    <div class="circuit-line-vert"></div>
+    <div class="circuit-line-vert"></div>
+    <div class="glow-dot"></div>
+    <div class="glow-dot"></div>
+    <div class="glow-dot"></div>
+    <div class="glow-dot"></div>
+  </div>
+
+  <!-- ============================================================
   NAVIGATION
   ============================================================ -->
   <nav class="navbar container">
@@ -644,7 +778,7 @@
   <section class="hero">
     <div class="container">
       <h2>Access Technical Manuals. <span>Faster.</span></h2>
-      <p>Corporate aircraft maintenance documentation — structured, searchable, and directly linked to your Google Drive library.</p>
+      <p>Futuristic aircraft maintenance documentation — structured, searchable, and directly linked to your Google Drive library.</p>
       <div class="search-wrapper">
         <i class="fas fa-search"></i>
         <input type="text" id="globalSearch" placeholder="Search by aircraft, ATA, system, or keyword..." />
