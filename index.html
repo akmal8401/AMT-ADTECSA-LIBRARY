@@ -891,4 +891,161 @@
         const div = document.createElement('div');
         div.className = 'ata-item';
         div.innerHTML = `
-          <span><strong>ATA ${ata}</strong>
+          <span><strong>ATA ${ata}</strong> ${title}</span>
+          <span class="count">${count}</span>
+        `;
+        div.addEventListener('click', function() { performSearch(`ATA ${ata}`); });
+        grid.appendChild(div);
+      }
+    }
+
+    // ============================================================
+    // SEARCH ENGINE
+    // ============================================================
+
+    function performSearch(query) {
+      const input = document.getElementById('globalSearch');
+      const searchTerm = (query || input.value || '').trim().toLowerCase();
+      const area = document.getElementById('searchResultsArea');
+      const list = document.getElementById('searchResultsList');
+      const countSpan = document.getElementById('resultCount');
+
+      if (!searchTerm) {
+        area.style.display = 'none';
+        return;
+      }
+
+      const results = allManuals.filter(m => {
+        const haystack = [
+          m.aircraft, m.manualType, m.ataChapter, m.ataTitle,
+          m.fileName, ...m.keywords
+        ].join(' ').toLowerCase();
+        return haystack.includes(searchTerm);
+      });
+
+      area.style.display = 'block';
+      countSpan.textContent = `${results.length} documents found`;
+      list.innerHTML = '';
+
+      if (results.length === 0) {
+        list.innerHTML = `
+          <div style="padding:40px;text-align:center;color:#8aaac0;">
+            <i class="fas fa-search" style="font-size:2.5rem;opacity:0.3;"></i>
+            <p style="margin-top:12px;">No manuals found for "<strong>${searchTerm}</strong>"</p>
+            <p style="font-size:0.85rem;margin-top:6px;">Try aircraft name, ATA number, or manual type</p>
+          </div>
+        `;
+        return;
+      }
+
+      results.forEach(m => {
+        const div = document.createElement('div');
+        div.className = 'result-card';
+        div.innerHTML = `
+          <div class="doc-info">
+            <h4>${m.aircraft} · ATA ${m.ataChapter} – ${m.ataTitle}</h4>
+            <p><i class="fas fa-book"></i> ${m.manualTitle}
+              <span style="color:#8aaac0; margin-left:12px;">${m.manualType}-${m.ataChapter}</span>
+            </p>
+            <span class="status"><i class="fas fa-check-circle"></i> AVAILABLE</span>
+          </div>
+          <div class="doc-meta">
+            <span style="background:#1f3a57; padding:2px 12px; border-radius:30px; font-size:0.8rem;">
+              <i class="fas fa-folder-open"></i> In Drive
+            </span>
+            <div class="actions">
+              <a href="${m.driveFolderUrl}" target="_blank" class="open-btn" style="padding:4px 16px; border-radius:30px; background:#f39c12; color:#0a1628; border:none; font-weight:500; cursor:pointer; text-decoration:none; display:inline-block;">
+                <i class="fas fa-external-link-alt"></i> OPEN IN DRIVE
+              </a>
+              <button onclick="showDetails('${m.id}')">
+                <i class="fas fa-info-circle"></i> DETAILS
+              </button>
+            </div>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+
+      area.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ============================================================
+    // HELPERS
+    // ============================================================
+
+    function searchTag(tag) {
+      document.getElementById('globalSearch').value = tag;
+      performSearch(tag);
+    }
+
+    function showDetails(manualId) {
+      const manual = allManuals.find(m => m.id === manualId);
+      if (!manual) return;
+      alert(
+        `📄 MANUAL DETAILS\n\n` +
+        `Aircraft: ${manual.aircraft}\n` +
+        `Manual Type: ${manual.manualTitle} (${manual.manualType})\n` +
+        `ATA Chapter: ${manual.ataChapter} - ${manual.ataTitle}\n` +
+        `File: ${manual.fileName}\n` +
+        `Status: ${manual.status.toUpperCase()}\n\n` +
+        `📁 Drive Folder:\n${manual.driveFolderUrl}`
+      );
+    }
+
+    function showHelp() {
+      alert(
+        `🛩️ AMT ADTECSA LIBRARY\n\n` +
+        `HOW TO USE:\n` +
+        `1. Search using the search bar\n` +
+        `2. Click on any aircraft card\n` +
+        `3. Click "OPEN IN DRIVE" to view manuals\n\n` +
+        `SEARCH TIPS:\n` +
+        `• Aircraft: "ATR", "BOEING"\n` +
+        `• ATA: "32", "21"\n` +
+        `• Manual type: "AMM", "WDM"\n\n` +
+        `📁 MAIN DRIVE:\n${MAIN_DRIVE_URL}`
+      );
+    }
+
+    // ============================================================
+    // KEYBOARD SHORTCUTS
+    // ============================================================
+
+    document.addEventListener('keydown', function(e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === 'f') {
+        e.preventDefault();
+        document.getElementById('globalSearch').focus();
+      }
+      if (e.key === 'Escape') {
+        document.getElementById('globalSearch').value = '';
+        document.getElementById('searchResultsArea').style.display = 'none';
+      }
+    });
+
+    // ============================================================
+    // INITIALIZE
+    // ============================================================
+
+    generateLibrary();
+    renderQuickAccess();
+    renderAircraft();
+    renderATA();
+
+    window.performSearch = performSearch;
+    window.searchTag = searchTag;
+    window.showDetails = showDetails;
+    window.showHelp = showHelp;
+
+    document.getElementById('globalSearch').addEventListener('keyup', (e) => {
+      if (e.key === 'Enter') performSearch();
+    });
+
+    // Disable right-click on interface
+    document.addEventListener('contextmenu', e => e.preventDefault());
+
+    console.log('🛩️ AMT ADTECSA LIBRARY initialized!');
+    console.log(`📚 ${allManuals.length} manuals · ${AIRCRAFT_LIST.length} aircraft`);
+    console.log('📁 Main Drive:', MAIN_DRIVE_URL);
+  </script>
+</body>
+</html>
