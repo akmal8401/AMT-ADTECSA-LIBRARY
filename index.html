@@ -1,612 +1,605 @@
 <!DOCTYPE html>
-<html lang="ms">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WORKLOAD AMT</title>
+<title>AMT ADTECSA Library</title>
 <meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=B612:wght@400;700&family=Saira+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root{--bg:#f5f7fb;--panel:#fff;--fg:#1b2333;--muted:#667085;--line:#e4e7ec;--navy:#1f3864;--ok:#15803d;--warn:#b45309;--bad:#b91c1c;
-    --c0:#1f3864;--c1:#2e75b6;--c2:#7fb3e0;--c3:#70ad47;--c4:#3b7d23;--c5:#f4a261;--c6:#e9c46a;--c7:#a3a3a3;}
-  @media (prefers-color-scheme: dark){:root{--bg:#0f1420;--panel:#171e2c;--fg:#e8ecf3;--muted:#98a2b3;--line:#2a3345;--navy:#9fb8e6;--c0:#6f94d6;--c2:#4f86b8}}
-  *{box-sizing:border-box}
-  body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--fg);font-size:15px}
-  .wrap{max-width:1200px;margin:0 auto;padding:20px 16px 40px}
-  header h1{margin:0 0 4px;font-size:26px;color:var(--navy)}
-  .sub{color:var(--muted);font-size:13px;margin:0}
-  .lede{margin:14px 0 0;line-height:1.55;max-width:80ch}
-  .lede b{font-variant-numeric:tabular-nums}
-  .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:18px 0}
-  .controls label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
-  select,button{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--fg);min-width:150px}
-  button{cursor:pointer;min-width:0}
-  .grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-  .k-label{font-size:12px;color:var(--muted);margin:0 0 6px}
-  .k-val{font-size:30px;margin:0;font-variant-numeric:tabular-nums;font-weight:600}
-  .k-sub{font-size:12px;color:var(--muted);margin:6px 0 0}
-  section{margin-top:16px}
-  h2{font-size:17px;margin:0 0 4px}
-  .note{font-size:12px;color:var(--muted);margin:0 0 10px}
-  .chart{position:relative;width:100%}
-  .chart svg{display:block;width:100%;overflow:visible}
-  .chart text{fill:var(--fg);font-size:12px}
-  .axis text{fill:var(--muted);font-size:11px}
-  .grid line{stroke:var(--line)}
-  .tip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 18px rgba(0,0,0,.15);border-radius:8px;padding:8px 10px;font-size:12px;line-height:1.45;z-index:5;max-width:260px}
-  .tip b{display:block}
-  .legend{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;padding:0;margin:10px 0 0;font-size:12px;color:var(--muted)}
-  .legend li{display:flex;align-items:center;gap:6px}
-  .sw{width:11px;height:11px;border-radius:2px;display:inline-block}
-  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
-  .tablewrap{overflow-x:auto}
-  table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
-  th{text-align:right;font-size:11px;color:var(--muted);font-weight:600;padding:8px 6px;border-bottom:2px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
-  th.l,td.l{text-align:left}
-  td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
-  tbody tr{cursor:pointer}
-  tbody tr:hover td{background:rgba(127,127,127,.08)}
-  tr.sel td{font-weight:700}
-  tfoot td{font-weight:700;background:rgba(127,127,127,.06)}
-  .pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:11px;border:1px solid currentColor}
-  .Tinggi{color:var(--bad)} .Rendah{color:var(--warn)} .Seimbang{color:var(--ok)} .Sokongan{color:var(--muted)}
-  .rows{display:flex;flex-direction:column;gap:6px;margin:10px 0}
-  .row{display:grid;grid-template-columns:minmax(130px,190px) 1fr 56px;gap:8px;align-items:center;font-size:12px}
-  .bar{height:10px;background:rgba(127,127,127,.15);border-radius:3px;overflow:hidden}
-  .bar i{display:block;height:100%}
-  .row b{text-align:right;font-variant-numeric:tabular-nums}
-  .status{font-size:12px;padding:8px 12px;border-radius:8px;margin-top:10px;border:1px solid var(--line);background:var(--panel)}
-  .status.warn{border-color:var(--warn);color:var(--warn)}
-  details{margin-top:18px;font-size:13px;color:var(--muted)} details li{margin:4px 0}
-  footer{margin-top:22px;font-size:12px;color:var(--muted)}
+:root{color-scheme:dark;--navy:#061129;--panel:#0b1c40;--panel2:#11285a;--line:#24427f;--neon:#ff6b14;--hot:#ffc08f;--ink:#eef3ff;--soft:#a9bbe3;
+  --num:"Saira Condensed","Arial Narrow",sans-serif;--txt:"B612",Verdana,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--navy)}
+body{margin:0;color:var(--ink);font:16px/1.5 var(--txt);overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--hot)}
+h1,h2,h3,.top p{text-shadow:0 0 6px var(--navy),0 0 12px var(--navy),0 0 2px var(--navy)}
+h1,h2,h3{font-family:var(--num);line-height:1.08;margin:0;text-wrap:balance}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#pulse{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.wrap{max-width:1240px;margin:auto;padding-inline:20px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-  /* ---- aviation background ---- */
-  body{background:#0b1d36}
-  .sky{position:fixed;inset:0;z-index:0;pointer-events:none}
-  .sky svg{width:100%;height:100%;display:block}
-  .wrap{position:relative;z-index:1}
-  header h1{color:#fff;letter-spacing:.5px;text-shadow:0 2px 12px rgba(0,0,0,.35)}
-  header .sub{color:#b9cbe6}
-  .lede{color:#e8eef8}
-  .lede b{color:#fff}
-  .controls label{color:#b9cbe6}
-  .card{background:rgba(255,255,255,.94);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(3,12,30,.25);border-color:rgba(255,255,255,.6)}
-  @media (prefers-color-scheme: dark){.card{background:rgba(23,30,44,.92);border-color:rgba(255,255,255,.08)}}
-  details,footer{color:#b9cbe6}
-  details b{color:#fff}
-  .status{background:rgba(255,255,255,.95)}
-  @media print{.sky{display:none}body{background:#fff}.controls button{display:none}.card{break-inside:avoid}}
-  .tt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}
-  .tt th{background:var(--navy);color:#fff;text-align:center;padding:6px 4px;font-size:11px;cursor:default;border:1px solid var(--line)}
-  .tt td{border:1px solid var(--line);vertical-align:top;padding:5px;white-space:normal;text-align:left;height:64px}
-  .tt td.day{font-weight:700;text-align:center;vertical-align:middle;width:70px;background:rgba(127,127,127,.08)}
-  .tt td.off{background:repeating-linear-gradient(45deg,rgba(127,127,127,.08) 0 6px,transparent 6px 12px);color:var(--muted);text-align:center;vertical-align:middle;font-size:11px}
-  .slot{border-radius:6px;padding:4px 6px;margin-bottom:3px;line-height:1.3}
-  .slot b{display:block;font-size:12px}
-  .slot span{display:block;font-size:11px;opacity:.85}
-  .s-T{background:#dbe7f6;color:#10284d}.s-A{background:#f8dede;color:#5a1414}.s-U{background:#e3f0d9;color:#1f3d12}.s-C{background:#fff1c9;color:#4d3800}.s-K{background:#ececec;color:#333}
-  .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin:4px 0 10px}
-  .seg button{border:0;border-radius:0;min-width:0;padding:6px 12px}
-  .seg button.on{background:var(--navy);color:#fff}
-  .smlist{margin:8px 0 0;padding-left:18px;font-size:12px}
-  .pie{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-  .pie svg{width:220px;height:220px;flex:0 0 auto}
-  .pie ul{list-style:none;padding:0;margin:0;font-size:12px;flex:1 1 180px}
-  .pie li{display:grid;grid-template-columns:14px 1fr auto auto;gap:6px;align-items:center;padding:3px 0;border-bottom:1px solid var(--line)}
-  .pie li b{font-variant-numeric:tabular-nums;text-align:right}
-  .pie li em{font-style:normal;color:var(--muted);width:44px;text-align:right;font-variant-numeric:tabular-nums}
-  .grp{font-size:12px;font-weight:700;color:var(--navy);margin:10px 0 4px;text-transform:uppercase;letter-spacing:.04em}
-  .lrow{display:grid;grid-template-columns:minmax(90px,120px) 1fr 52px 64px;gap:8px;align-items:center;font-size:12px;padding:3px 0;cursor:pointer}
-  .lrow:hover{background:rgba(127,127,127,.08)}
-  .lrow.sel{font-weight:700}
-  .lrow .bar{height:12px}
-  .lrow b{text-align:right;font-variant-numeric:tabular-nums}
+/* Home */
+.top{padding-block:44px 26px}
+.top h1{font-size:clamp(40px,6vw,64px);font-weight:700}
+.top p{margin:10px 0 24px;color:var(--soft);max-width:56ch}
+.find{display:block;width:100%;max-width:640px;height:56px;padding:0 20px;background:var(--panel);border:2px solid var(--neon);border-radius:6px;font-size:17px;box-shadow:0 0 22px #ff6b1440}
+.find::placeholder{color:var(--soft);opacity:1}
+.fleet{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.fleet button{min-height:44px;padding:0 16px;background:var(--panel);border:1px solid var(--line);border-radius:6px;font-size:15px}
+.fleet button:hover{border-color:var(--neon)}
+.fleet button[aria-pressed=true]{background:var(--neon);border-color:var(--neon);color:#1a0900;font-weight:700}
+.msg{margin:0 0 24px;padding:14px 18px;background:var(--panel);border:1px solid var(--line);border-radius:6px}
+.grp{margin-bottom:34px}
+.grp h2{font-size:26px;font-weight:600;margin-bottom:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tile{display:grid;grid-template-columns:58px minmax(0,1fr);gap:2px 10px;align-content:center;min-height:92px;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none;transition:border-color .15s,box-shadow .15s}
+.tile:hover,.tile:focus-visible{border-color:var(--neon);box-shadow:0 0 18px #ff6b1455,inset 0 0 22px #ff6b141f}
+.tile b{font:700 44px/1 var(--num);color:var(--neon);grid-row:span 2;align-self:center}
+.tile span{font-weight:700;font-size:15px;line-height:1.25;align-self:end}
+.tile small{font-size:13px;color:var(--soft);line-height:1.3}
+.books{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.doc{display:block;width:100%;min-height:56px;padding:10px 14px;text-align:left;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;font-size:15px;line-height:1.35}
+.doc:hover{border-color:var(--neon)}
+.doc small{display:block;color:var(--soft);font-size:13px}
+.doc[aria-current=true]{background:var(--neon);border-color:var(--neon);color:#1a0900}
+.doc[aria-current=true] small{color:#3a1500}
+footer{border-top:1px solid var(--line);background:#061129e6;padding-block:22px 34px;font-size:14px;color:var(--soft)}
+footer p{margin:0 0 8px;max-width:80ch}footer strong{color:var(--ink)}
+
+/* Chapter reader */
+#reader{height:100dvh;display:grid;grid-template:auto minmax(0,1fr)/360px minmax(0,1fr);background:#061129f2}
+.bar{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:2px solid var(--neon);box-shadow:0 0 20px #ff6b1450;background:var(--navy);z-index:1}
+.bar h2{flex:1;font-size:clamp(20px,3vw,30px);font-weight:600}
+.bar h2 em{font-style:normal;color:var(--neon);font-weight:700;margin-right:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 14px;background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px;white-space:nowrap}
+.btn:hover{border-color:var(--neon)}.btn[aria-disabled=true]{opacity:.35;pointer-events:none}
+.list{overflow-y:auto;padding:16px;border-right:1px solid var(--line)}
+.list h3{font-size:20px;font-weight:600;margin:20px 0 8px}.list h3:first-child{margin-top:0}
+.list .doc{margin-bottom:6px}.list p{font-size:14px;color:var(--soft);margin:0 0 8px}
+.view{display:grid;grid-template-rows:auto minmax(0,1fr)}
+.vbar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--panel)}
+.vbar p{flex:1;margin:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frame{position:relative;background:#040b1b}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.frame p{position:absolute;inset:0;margin:0;display:grid;place-content:center;color:var(--soft);padding:20px;text-align:center}
+#back2{display:none}
+@media(max-width:860px){
+  #reader{grid-template-columns:minmax(0,1fr)}
+  .list{border:0}
+  .view{display:none;position:fixed;inset:0;z-index:5;background:var(--navy)}
+  #reader.open .view{display:grid}
+  #back2{display:inline-flex}
+  .btn .w{display:none}.btn{padding:0 12px}
+  .tiles{grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}
+  .tile{grid-template-columns:44px minmax(0,1fr);padding:10px}.tile b{font-size:34px}.tile span{font-size:14px}
+  .books{grid-template-columns:minmax(0,1fr)}
+  .top{padding-top:28px}
+}
 </style>
 </head>
 <body>
-<div class="sky" aria-hidden="true">
-<svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" id="skySvg">
-  <defs>
-    <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#071629"/><stop offset=".45" stop-color="#0f3260"/><stop offset="1" stop-color="#2b6aa8"/>
-    </linearGradient>
-    <radialGradient id="gGlow" cx=".78" cy=".18" r=".45">
-      <stop offset="0" stop-color="#7fb8ff" stop-opacity=".45"/><stop offset="1" stop-color="#7fb8ff" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="gGlow2" cx=".1" cy=".9" r=".5">
-      <stop offset="0" stop-color="#f4a261" stop-opacity=".22"/><stop offset="1" stop-color="#f4a261" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="gTrail" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".55"/></linearGradient>
-    <pattern id="pGrid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#9cc3ff" stroke-opacity=".07" stroke-width="1"/></pattern>
-    <g id="plane">
-      <path d="M26,0 C26,-2.4 23,-3.2 18,-3.2 L4,-3.2 L-8,-20 L-13,-20 L-6,-3.2 L-18,-3.2 L-23,-9 L-27,-9 L-24,0 L-27,9 L-23,9 L-18,3.2 L-6,3.2 L-13,20 L-8,20 L4,3.2 L18,3.2 C23,3.2 26,2.4 26,0 Z" fill="#ffffff"/>
-      <path d="M2,-11 L6,-11 M2,11 L6,11" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
-    </g>
-  </defs>
-  <rect width="1440" height="900" fill="url(#gSky)"/>
-  <rect width="1440" height="900" fill="url(#pGrid)"/>
-  <rect width="1440" height="900" fill="url(#gGlow)"/>
-  <rect width="1440" height="900" fill="url(#gGlow2)"/>
-  <!-- abstract flight routes -->
-  <g fill="none" stroke="#bcd8ff" stroke-opacity=".22" stroke-width="1.4" stroke-dasharray="2 9" stroke-linecap="round">
-    <path d="M-40,720 C300,520 640,640 980,380 S1380,160 1500,120"/>
-    <path d="M-40,300 C260,180 560,260 860,150 S1260,40 1500,60"/>
-    <path d="M-40,860 C380,760 760,820 1120,640 S1420,520 1500,500"/>
-  </g>
-  <g fill="#cfe3ff" fill-opacity=".55">
-    <circle cx="980" cy="380" r="3"/><circle cx="860" cy="150" r="3"/><circle cx="1120" cy="640" r="3"/><circle cx="300" cy="555" r="2.5"/>
-  </g>
-  <!-- soft clouds -->
-  <g fill="#ffffff" fill-opacity=".05">
-    <ellipse cx="220" cy="140" rx="220" ry="38"/><ellipse cx="1180" cy="300" rx="260" ry="42"/><ellipse cx="640" cy="820" rx="320" ry="50"/>
-  </g>
-  <!-- compass / radar arcs -->
-  <g fill="none" stroke="#9cc3ff" stroke-opacity=".08" stroke-width="1.2">
-    <circle cx="1240" cy="760" r="120"/><circle cx="1240" cy="760" r="200"/><circle cx="1240" cy="760" r="280"/>
-  </g>
-  <!-- main aircraft -->
-  <path id="route1" d="M-80,250 C260,120 620,250 960,150 S1360,60 1540,95" fill="none"/>
-  <g opacity=".95">
-    <rect x="-180" y="-1.2" width="160" height="2.4" fill="url(#gTrail)" transform="translate(-6,0)"/>
-    <use href="#plane" transform="scale(1.6)"/>
-    <animateMotion dur="34s" repeatCount="indefinite" rotate="auto"><mpath href="#route1"/></animateMotion>
-  </g>
-  <!-- distant aircraft -->
-  <path id="route2" d="M1540,250 C1200,330 900,220 600,300 S120,420 -100,380" fill="none"/>
-  <g opacity=".55">
-    <rect x="-120" y="-1" width="110" height="2" fill="url(#gTrail)"/>
-    <use href="#plane" transform="scale(.9)"/>
-    <animateMotion dur="48s" begin="-18s" repeatCount="indefinite" rotate="auto"><mpath href="#route2"/></animateMotion>
-  </g>
-  <path id="route3" d="M-80,760 C300,600 640,700 980,460 S1380,260 1540,220" fill="none"/>
-  <g opacity=".35">
-    <use href="#plane" transform="scale(.6)"/>
-    <animateMotion dur="60s" begin="-40s" repeatCount="indefinite" rotate="auto"><mpath href="#route3"/></animateMotion>
-  </g>
-</svg>
-</div>
-<div class="wrap">
-  <header>
-    <h1>WORKLOAD AMT</h1>
-    <p class="sub">Aircraft Maintenance Technology · jam per semester · paparan sahaja</p>
-    <p class="lede" id="lede">Memuatkan data…</p>
+<canvas id="pulse" aria-hidden="true"></canvas>
+
+<div id="home">
+  <header class="top wrap">
+    <h1>AMT ADTECSA Library</h1>
+    <p>Pick an ATA chapter to read the manuals for every aircraft we hold, or choose an aircraft first.</p>
+    <input class="find" id="find" type="search" autocomplete="off" aria-label="Search the library" placeholder="Search: 32, hydraulic, tyre, battery">
+    <div class="fleet" id="fleet" role="group" aria-label="Aircraft"></div>
   </header>
-
-  <div class="status" id="status" hidden></div>
-
-  <div class="controls">
-    <label>Sesi<select id="fSesi" aria-label="Sesi"></select></label>
-    <label>Kumpulan<select id="fKump" aria-label="Kumpulan"><option value="Semua">Semua pengajar</option><option value="Teras">Teras sahaja</option><option value="Sokongan">Sokongan sahaja</option></select></label>
-    <label>Pengajar<select id="fPeng" aria-label="Pengajar"></select></label>
-    <button id="btnReload" title="Muat semula data dari Google Sheet">↻ Muat semula</button>
-  </div>
-
-  <div class="grid4">
-    <div class="card"><p class="k-label">Purata kumpulan Teras</p><p class="k-val" id="kAvg">—</p><p class="k-sub" id="kAvgSub">jam / semester</p></div>
-    <div class="card"><p class="k-label">Beban tertinggi</p><p class="k-val" id="kMax">—</p><p class="k-sub" id="kMaxSub"></p></div>
-    <div class="card"><p class="k-label">Beban terendah (Teras)</p><p class="k-val" id="kMin">—</p><p class="k-sub" id="kMinSub"></p></div>
-    <div class="card"><p class="k-label">Jurang tertinggi − terendah</p><p class="k-val" id="kGap">—</p><p class="k-sub" id="kGapSub"></p></div>
-  </div>
-
-  <section class="card">
-    <h2>Pecahan beban setiap pengajar</h2>
-    <p class="note">Jam per semester mengikut kategori. Garis putus-putus = purata Teras. Klik bar untuk butiran.</p>
-    <div class="chart" id="cBar"></div>
-    <ul class="legend" id="legend"></ul>
-  </section>
-
-  <div class="two">
-    <section class="card">
-      <h2>Butiran pengajar</h2>
-      <div id="detail"><p class="note">Pilih pengajar di atas, atau klik bar / baris jadual.</p></div>
-    </section>
-    <section class="card">
-      <h2>Trend jumlah beban antara sesi</h2>
-      <p class="note">Kumpulan Teras · jam per semester · pengajar dipilih ditonjolkan.</p>
-      <div class="chart" id="cTrend"></div>
-    </section>
-  </div>
-
-  <section class="card" id="ttCard">
-    <h2>Jadual waktu mingguan pengajar</h2>
-    <p class="note" id="ttNote">Pilih pengajar untuk melihat jadual waktunya (Sesi 1/2027).</p>
-    <div id="ttBox"></div>
-  </section>
-
-  <div class="two">
-    <section class="card">
-      <h2 id="pieTitle">Pecahan beban</h2>
-      <p class="note" id="pieNote"></p>
-      <div class="pie" id="cPie"></div>
-    </section>
-    <section class="card">
-      <h2>Beban setiap pengajar</h2>
-      <p class="note">Jumlah jam per semester · Teras dan Sokongan · 710 jam tersedia / semester. Klik nama untuk butiran.</p>
-      <div id="loadList"></div>
-    </section>
-  </div>
-
-  <details>
-    <summary>Definisi kategori &amp; sumber data</summary>
-    <ul>
-      <li><b>Mengajar CAAM</b> = TOTAL HOURS CAAM MODULE (jam kelas + persediaan/validasi). <b>Subjek lain</b> = TOTAL HOURS OTHER MODULE.</li>
-      <li><b>Peperiksaan</b> = jaga &amp; tanda kertas modul. <b>Assessor</b> = Practical Assessment Load. <b>Tugas tambahan</b> = ARVR, SHO, Sheet Metal. <b>Pengurusan</b> = Management Related Task. <b>Jawatankuasa</b> = BHEP, BKKL, BPA, BPI. <b>Lain-lain</b> = Others.</li>
-      <li>Kumpulan <b>Sokongan</b> (pensyarah bahagian lain) tidak dikira dalam purata Teras.</li>
-      <li>Data dibaca daripada tab <b>LOOKER</b> Google Sheet Masterlist Training – WORKLOAD setiap kali halaman dibuka.</li>
-    </ul>
-  </details>
-  <footer id="foot"></footer>
+  <main class="wrap" id="main"></main>
+  <footer><div class="wrap">
+    <p><strong>For training only.</strong> These are uncontrolled copies. Never use them to maintain or release an aircraft: use the current approved revision.</p>
+    <p>Aircraft Maintenance Technology, ADTEC JTM Kampus Shah Alam. Manuals remain the property of their publishers. <span id="count"></span></p>
+  </div></footer>
 </div>
+
+<div id="reader" hidden>
+  <div class="bar">
+    <a class="btn" href="#home" aria-label="All chapters">&#8592;<span class="w">&nbsp;All chapters</span></a>
+    <h2 id="rtitle" tabindex="-1"></h2>
+    <a class="btn" id="prev" aria-label="Previous chapter">&#8249;<span class="w">&nbsp;Previous</span></a>
+    <a class="btn" id="next" aria-label="Next chapter"><span class="w">Next&nbsp;</span>&#8250;</a>
+  </div>
+  <nav class="list" id="list" aria-label="Manuals in this chapter"></nav>
+  <section class="view" aria-label="Manual viewer">
+    <div class="vbar"><button class="btn" id="back2" type="button">Close</button><p id="vname"></p><a class="btn" id="vopen" target="_blank" rel="noopener">Open in Drive</a></div>
+    <div class="frame" id="frame"><p>Choose a manual from the list.</p></div>
+  </section>
+</div>
+
+<!-- ======================================================================
+ LIBRARY LIST: this is the only part to edit when manuals change.
+
+ @ aircraft | manual type            starts a new manual
+ chapter | title | Google Drive ID   one PDF per line
+
+ - Leave the title empty to use the chapter's own name.
+ - Put two chapters with a comma (12,32) to show a PDF in both.
+ - Use * as the chapter for a complete book that is not split by chapter.
+ - The Drive ID is the long code in the link: drive.google.com/file/d/ID/view
+======================================================================= -->
+<script type="text/plain" id="data">
+@ ATR 42/72 | Description and operation (ATR 42-300)
+00|General|1jlGbxIsTujCZ2XrodKcr6FHSLom5VMNn
+00|Front matter|1vGHkZ-mg9pxXCz8i7SccjjXqbxjEJW9D
+10||157-2AM6-Z1HRHIR5E292ppW0Zrr-zJl1
+11||1cwV3jDRV48TjLbZOwVYxad_uzesdWwlD
+12||1UL7jsmrCE9EffBMmw_1-yuOYGdLHx5Pw
+21||15BBbE0-ea3RQsMrwOwpDs3yz7bE4B-ne
+22||1jo9eVHDRmBlDHqCFoDSd9cZLITDyNHKm
+23||1ddypGGaQlAKoNN5uCHyijL6I5ine5Y9v
+24||1CQPWT2zAUOVJIIOcYylxp1SNWprrWfCj
+25||1O97YyVShWOnuVJbJwoIfwIEF97VXJ5ZL
+26||1-RcuSiSZ-DGqdzF5OcwOkQCmi_ULJ-pG
+27||1rDQJNvZX6nwO2mSrn4Ybu29Wi8m-69cA
+28||19xpFh5uOV_LrqsOf3qel9jqOiu5Fgbzk
+29||1Xxj_G54q-ZL9M0LXdIaJgD4kTZXdK7Zr
+30||1gRbgUdB-sqYO1ZDUdaT9q3tlXVtcHdHI
+31||1QIKlM-AAbKOtzml-BtNzU6Vvq9UVw4By
+32||1H9OJqmRMLfOX3w8UqKudqhnIRC5fsEec
+33||1NUOvvfPnQkLtDg7ZnMU9tY8ZN_3dllvj
+34||1iywY8CumUNOynaQca9YauCiwjeYM3jYY
+35||178ZUQ-qvQVu5H1A8maJhxILmjvyXmro3
+36||1-1RmFGfUQgTt3vp05ZQ2rYdkrlivUcmi
+38||1knjJjgyWg2Y9d4hV0Qk_s0hJYHwW4cFV
+52||1ccWvLCFNBu12ULPymLCRt-IVq48jDhbA
+53||1roA-4T270gqeeDabSJCFrA-dzokIkG39
+54||1ybfnYnoRjwxEJs5P6fCHCOM5oAluMp_t
+55||1WfYEzkSh4VZMGEtaasZfIWux_Xk3Rs6-
+56||1L2l8vo8WM8Yq9M-GaoFBahlWv8w21HbY
+57||12kqBX1kUhDBtfqqFLhMqXDtQYu3q-avz
+61||1MV6zMU4cYc4icIktqVUIo2Sr_8-5lV-o
+71||1kPTWqxg0rcNEmUM3WJrg0itJ7tYPbwQN
+73||1iIqoySlLekZUuAXb7yEAPV30VC1H4fIp
+74||1G6kCPnqqThAPzLzMLq5k2EZvvdFEEZvT
+75||10cQ603Wa1CFLZfJnBuGvoON_led4aqzH
+76||1Xn7IAcm0me593KPE5q08f5FPJSuWZxV4
+77||1G5mxi_wFyN1-MOfgwJSuhBTH11tsKGTf
+78||1W7qD-XyjPnhp5LUwxBEUzUG1cvpzeQH8
+79||1kqkF0_2xVslaMjrDeM7KfVc5Jd7e9Hil
+80||1rNFV1fJrabT5HInoKm2D2Zg5GdmVode4
+@ ATR 42/72 | Task card (ATR 72)
+05,21|Fuselage pressurization leak check (05-53)|1jgFRAHZWNdJ55a7jvETrqz59Oji69YLI
+07,32|Jacking the main landing gear for wheel change (07-12)|1mKNH29X_dPQQpvFBIaCEH9pvqcnvZclx
+07,32|Jacking the nose landing gear for wheel change (07-12)|1BMaRtryDYEFIbIhrsUyqhGinvoukWoa_
+09|Towing with the nose wheel, by day (09-11)|1jc3ZmN_FLbiaFQ0hZHUoKJIGD14zYBCh
+12,79|Engine oil level check (12-13-79)|1GFflkCXwKVogfLyH-PLVtiIYECBGgdom
+12,32|Filling a tyre with nitrogen (12-14-32)|1qC-76dR7QAE43O7Wh0EJJMSreR8SKCMh
+12,35|Filling the oxygen cylinder (12-14-35)|1ZvbCNjU3GsfArgRmedHwWixFtkus32Ky
+12,38|Filling with potable water (12-15-38)|18pTi1DPkdnSBtrwNnXBKy8vI37rxRkJG
+12,32|Removing a main wheel (12-37-32)|1aZHLL3Oy03fUQU02AzgLR-fX1qeiJ_Is
+12,32|Removing a nose wheel (12-37-32)|1596vjtUjcjVFprbcqW_8aCn43zv48L8H
+21|Manual pressure control operational test (21-31)|1M82l502XRhJH5Mgt-QnmYCL-10LXdm2f
+72|Engine ground run performance test (72-XX)|1vO4PeOFASVhOR-Qq-SIOSQc1Kq0AZSjj
+@ ATR 42/72 | Wiring diagram (ATR 42)
+21|Air distribution power supply (21-22-01)|14YBIuCtw9jpzQp-DzudmFE6rKOBapq02
+21|Extract fan power supply (21-23-01)|1eRAB3tyMMm_xiZEXDMEx_kyCcih1taJT
+21|Overboard vent valve control (21-23-02)|1zjAGT3iJTJUvWiSCL0_UXyteAu5iUdtB
+21|Overboard vent valve control, venturi position (21-23-04)|1pXiM3PJgVNP93ACSSgjrXVrQhus_j5ya
+21|Underfloor valve power supply (21-23-05)|1KWaDHOhLZfd2w-A1_oj6F_I8DOK2RIAL
+21|Extraction fault detection and indicating (21-23-06)|1fP-ACT63VhnPfC8hVZIhwNEePWbjrKST
+21|Extract fan power supply (21-23-07)|18XsCpnLmKl2OrhU86UwROgS402HVecSM
+21|Automatic pressurization power supply (21-31-01)|1IgeIMHWOcrTM5eHWVyY7GQApxmcTm8mN
+21|Dump control (21-31-02)|12LY6UBUOwM5CNGWHdSDQPAj8XCj17L9K
+21|Indicating and warning power supply (21-31-03)|1-5SVQBSKClkvTbSOD2t_CTzpT2XPYBGS
+21|Ditching power supply (21-31-04)|1rZCfZivMnXZ5MKRqrsHONgUBC05X4_JF
+@ ATR 42/72 | Complete book
+*|Illustrated parts catalog, ATR 42-300|1jUZ-nxBxkmUX1SVL2w0bXgta4q5R5cYJ
+*|Job instruction cards, ATR 42-300|1XOZFdlls0LFRHnTljFH86zNy3yxjwoGN
+*|Structural repair manual, ATR 72|1lbP_FYFI8Na17T0lwT0oC6Wy-uG3fjED
+@ Boeing 737 | Maintenance manual (737-100/200)
+00|Front matter|1ag3lhum__ekmBMPUwEU7WSTzvfim5bw7
+05||1qFi-b8wvRe1x_jtT4TkYc2neXggvqWOp
+06||11_Mr_hG_nVFDcCs1n7HsNc6IisjOS1P1
+07||1PRcgvAIv8Wsp5h9OveV5B_AwFSQukEOH
+08||1yQPifMDlvYouSUZY3Y-IDZXgnPqIHbry
+09||1JH7oS2JrXExWtm-2KDwO4PKm4NhgZSlf
+10||166rZ_f6zVJ_lrJPstovabTCaw9LIYA51
+12||14F9wmby4eJc37o1r5pWuqYir6W6qg00l
+20||1Msz-_G9tYzJWDVE_yUgyOHiT8a2GLi_q
+21||1l5CHp0mOcTT258aMG7TJin0WZos5CBMi
+22||1SXtTk_PFG0gWNsR5PSfTIeSGY4R3nkO2
+23||1_ZKTj_H9x3aQ_CcF3ChlerU-Z-TrlFgo
+24||1KskDl0yTJRvzh6Xj_m2HZ0KMsv2ecy8H
+25||1hf-HZnEZtcS5H5sNTR7sQZGAZVQcoL05
+26||1mzPZB21dwgD5Siz1wHLqs1I6LN-HusPX
+27||1bMwhIRbC2osURLgvJgoRYTpKE-YePjPZ
+28||18xX5wGU2v0vbVOhGHJJ5OOPwOIrqQgxE
+29||1OeAuXLXO-PbFPeZSbvKpcdCzdPfavFtN
+30||1K-IeSpB_BjQnVoiOSsi7Pla1WjYMCj5y
+31||1IgXV-wlgghOmcFkjBygIdyqJQAWIxkc3
+32||1vm8_hdQwdTVFH-PYTNcRKWJBI7TD3mVN
+33||1Kfh2GY9OA8b6IILUyZgxSyEZwqW5E8gH
+34||1p2Dv0x7NfDJDYn7sa27DpCBVsfNd38LO
+35||19nVax_XHvdTyFu-RspdnZiI1aCWmnoUJ
+36||1NeCXRfjcxoPcqchBnT-fjmMhxjKgY2wx
+38||15qhk3y1udW_9BWoVSrbio20hrLstL_Fm
+49||1qiMkfM-0syKad6VYHkgoULIgcY7IBnpm
+51||1dkYJEm0sGJT-kjycmq6KW1jEzcyvNpJL
+52||1L3-tSBYL8GoMYKICfLKmMYyHhquKkXx7
+53||1X2Lq7xoeGX_mSD2KE5bo3sAj7f4_2dQE
+54||1GGJ7ynnnuQZZ34Lo38SuEv7KVUBAJqUq
+55||1xPrGRuMTGSnmIEc_0yFTJKffi0kfL5i-
+56||1rzMa217I4RR6BIB7103D_GYO4IK7UzVH
+57||12KTMKl_ib3oxlBW1Ft8WGkMt7HeW1ND9
+71||1SzvhGmEvZiNli35RSCxLm_f8aEEAFUco
+73||14VOZdA-x8iKQ1Pq-wU8Hh9H4Y0KTT4iX
+74||1pykIltMlJSrXtfu9v-lvaKcQc0nRxTg5
+75||1GooBP2EHDt2ByPBMikpDXBB8MmYaeogY
+76||1vvVYNFYk7KBFvyY1D34bGgK7XRUVn-KS
+77||1kDYEHLkpyb_kZOuc4xWeDclT0UXIi82s
+78||1TBDovUYcLHeRF2Lwe7VaAqJGskKm83ud
+79||1RjFxAsfN23SlcDgmJrw8c1ix7FvFsJdT
+80||1FXXoMTyxzU6dGKscEIdV4O-9Npz8Hy5M
+@ Boeing 737 | Structural repair manual
+51||1hCwfRV_ViONGQ8A4WMENrywmDvP5-dK3
+52||1Bq9FZp2_iDRHqwoaEINzTnpC30Ay6t68
+53||10nPpMHCOBLrxDzlOQ0FfWhoNoPtoyJMb
+54||1EgMXkvXtKY5hX_lEZRbG0irCL3Uu2CXJ
+55||1NZj67SnLd62marVyib4ajo4UhnDEFTwq
+56||1spuAo9fpEFqe7Nf0cpRC5f3gKJw_Wgv0
+57||1HKPEm0Htdst24uo71a6OomonGX2Ps_eI
+@ Boeing 737 | Standard wiring practices manual
+20|Front matter and contents|1Y4qOqBsyJA7l9t5n5u4VkWhvX2PnMr7J
+20|Section 20-00|1iC3PA-qinNsyfjtwypSQV2U_Gg_VlT2f
+20|Section 20-02|15gxUS2zLQqXnYDyeAspwToNB_RgZiCeY
+20|Section 20-10|1XUFpH2f4yMsBOdHxn3FBoXwET6svmtBU
+20|Section 20-11|1kBDI6irF2tZSMpMsmO_zlsuDHBJ7RFem
+20|Section 20-12|1mW1SsvqQANsPF5Yh8UbNKOD-m7RgbQxF
+20|Section 20-14|1JmBDN59zGaEb6QWYMm4LTyLAXe7a8zAx
+20|Section 20-15|1zMKYtByMSCW26gOINJGmJypCpQD_eGol
+20|Section 20-20|1tBzrS8QpOJoxlC6xeb0rO4nHYOUmkQ95
+20|Section 20-22|1cMkbgSQe21Hr2MZyyMbmS8tbhYB1AXKn
+20|Section 20-23|1VQEYe26fy_DuYUjDgQTZOgCLl1RnaDnp
+20|Section 20-24|1zNKR6et82KCXXJweCDar_yTaqBiBZ9bt
+20|Section 20-25|1yt9mT7TL7Yf2M9gV0x6sjyoaZ15G9UyV
+20|Section 20-30|1dH8er83zMZhP-BXlkPPQzZYfZ9nJI8w1
+20|Section 20-35|1BGSNqPFfx43YRMY3DuTNEJYYZL0I7dqQ
+20|Section 20-40|1pzURYTpjX36jCA1MhHarLwZPVStywIPd
+20|Section 20-41|1hA1cWAn3-t9cmKKXUI60qLlSGaPEQHQo
+20|Section 20-42|1WDu2SSk8XFlFyJlbPxrStQzjCk8cyFrM
+20|Section 20-51|1LzXm8EF1vTGOl31b-GChs8ysHiJDWTUT
+20|Section 20-53|1i6dPsQ1gw7HSNYKHpwCPweiMfmMski7g
+20|Section 20-60|1kR05PXOy6NQSi1tVliHs69bCrUEDrV3H
+20|Section 20-61|1HEqFz27FUN8lEBnWnVEre3JhqnLcKFJ6
+20|Section 20-62|1f-KJClWyZmiV61h0NFFe2tys2nIF56nj
+20|Section 20-63|125mhDmBNIKpJfSl9TkVfFkkM9MyvrVnH
+20|Section 20-64|1Jucp4STqFJwQ77VRurW4z_trpwdiUEKF
+20|Section 20-71|12LBGxMnA7udfjSquxvXQHtD1YBYwmeUr
+20|Section 20-72|11MKrUl3QAM3KcdwbKngx4qcOvAhBww9z
+20|Section 20-73|1_dGDB9nNnTELMpMAabacTiujOBrhRg-f
+20|Section 20-74|1ngbHgvGn1H4r8MvHqQXaRHTSE71gx9k7
+20|Section 20-81|1cOW5zqhH0RVQpU4mUKLSbJmdTuWPEBcZ
+20|Section 20-82|1mYfRdOGMupXBrEVG-vrGjCwV0q06uFYO
+20|Section 20-83|1AiSqBaznNQDjiDgFpFtUqdDsShP_knwE
+20|Section 20-84|1jKO_4zWG8Q-svby1ECd1UZW9QMWplgaM
+20|Section 20-85|1AEWvx1LGrLDe3TnHzNsfXgfthaOs34J_
+20|Section 20-86|1o43sHmWAjsRHsNME6XHQDRXgCyubauUR
+20|Section 20-87|1yYqUeURuS1PZdfsPZcVJBcKmw5J8zM9s
+20|Section 20-90|1w5a3F8txVFPt4yzwlHV67A1xmIPfdCbL
+20|Section 20-91|1T7upurmE9Z0KdNTfWbpxMgvKyeEaUNP2
+@ Pilatus PC-7 | Maintenance manual
+00|Front matter|1URR1Hp--yqy50UfoT8vbk7z7QRnShkjL
+05||1FvnOUV51RnIpstqVxVHM8VgjRK5J4gBw
+06||1v4ioXVQsgH2v_ovUsJeDGfJjXQfLqKk1
+07||15Sn1ZuJr5pyIEVxIpwfpTiPhOk8mea2t
+08||1KfJLXAjYAjhWiojADm3fV_3yV-t0eYwZ
+09||1d23JNFNGldciPncWjgcYzEkA4BD7KWVG
+10||1lxYiOFyhGfgJ27ZkpoBBOPG2e_vSBb-N
+11||1a1aBRq764o3nV2YWgz1HloRPslZlvE8e
+12||1i7neV2highB0HyB7BrDtltJb6uNe0FNi
+20||1KLtUwGPh-PWVICuuZms702hMGTaPNNT2
+21||1b4_xE6Z8nV1sMugu1B8cgllbEdNzV9rP
+23||1pf9UUvJ0Cw4A2MIMyYUwpcpRM0hgnhIQ
+24||1bRnHd19C9aPXYdOR6-yWagkPMwAM-dWe
+25||1lYjVwkeCyHVl6BKRL09zGKveRyJi3YZG
+27||1nlS9EDliuiBFoWM0_EhAlBliOu8gum8F
+28||1DGYYKoNKSvHgLyoxRPr5j1JJRMrHflQl
+29||1ImGBpCthBCg_JRnslgalqwrKcO_4VTjn
+30||18NWtShw7D25TnHo8nYCQobbs9UvTNTqi
+31||1OsxkoNQLYZsFcsx8SBCpQ5vBQcRGnNV5
+32||1vQdhKrTQFxBAmix1EMCw89pGocf5FfNH
+33||16FIcCbMmACdjd__c8Sa-n-vC6qcOhiTf
+34||1RUcADjVr-jpX0-tGJodCq2j8HIFGGU_L
+35||1aibolZPbvaNsRJ3uCZGPDn1gbT0UQL2-
+46||1unTdEwpd2iX81czL4v6nROqzKnlkZzPV
+51||19aMlHrwup3SLDg32JqSv6krDuTXNJnbL
+52|Canopy|1QCHagUk-0zTqpWYAArnZV7X9C4_IoT6s
+53||1PjYMk9nZbKvvWpVhXFtQQktTt1K7Z0OX
+54|Engine compartment|1sNfk0CnqBiG3vdVh8O6R71s_ROMgD0eq
+55||11PEX4qhEp0-SVJmMZ-xplpbecyqfZiM8
+57||1LhuKPK6W_FWa7erLbmBsfwOjLNrbtqFX
+61||1R0ZlAUqsyo-s64nxr9lNLTvnf_XPRAQJ
+71||1KoR_ziHSPyjE56RXunMdDc0CBsLjlG4I
+72||1GlFFGD4DXo0yz6Grtqfaz3ltP-YO6JDp
+73||1tjUlL6Ukhfc5mvOY0ajMUdhyXjL5DyG7
+74||1GBH8zfVL73Sq3JC2lZzaNjSv2XvnBeNm
+76||1sQsxRgEZPnnb582jllBxSn3xnRzF5Ggg
+77||1nS7jWi2CQnWg0lxGy09UMbzRytIAF7XB
+78||1WsS7hZXZUroSxWBS2oGWSkxMBwIH7kdS
+79||1DoWLPa0MSWRVBfhVxYgXy7bcxL6Uhtu4
+80||1k2XtwyGOXSw-s2fjr14SnfLnN3RbMuv0
+@ Pilatus PC-7 | Complete book
+*|Maintenance manual, PC-7|11MvxMvk745jpeydnYr6WrIZSIAQaGJO1
+@ Sikorsky S-76 | Maintenance manual (S-76C)
+00|Front matter|1OQi0WyXov5o2FrblDkCkIFIY9xpds_TK
+00|Revision highlights|1m0dxakr-_qDsKLP152Np8fJ-p3spcPXT
+06||1w4f2T1CwoNvViGQZugULLL8fDPpPFN1P
+07||1bp3YBGnKKbOKI4ET-pyknkYXk-Qg9Xo7
+08||1FiScFGYTl7aNr1mU2WxhDTRBvnBsS08p
+09||1Jo14xex-ijy1olL1d10jkydpfDw4rAlq
+10||1X80xjWkcfJPqHKV-0u4YASkLoUt1zP5T
+11||1Xphlc52mD_1_ipHv3GYgzdR6sAOVl_as
+12||1RLD3G5xduNrcgceISYmt8Xk32Ht1GQQp
+18||11aDAXpB-CN7I5jn1Rc46Z4dQdZvexlWK
+20||1mUC2D6eFJQ981sq0wt8-lt1LaWwMb7j-
+21||1WEWd1cKA7l5kntbPz0BKuDXsJzZ5dZK4
+22||1q26P09tiOmKXuRQYOhwAyvBXC-2Qj5Wp
+23||1Z40id2qEciKPyTjBOVStH6mpoGHjSYt5
+24||15J6nQHK6QtjAhhbKWrL6NL6k8IXKAlVm
+25||1uDV-17GisnoCi0YFrOwosCSVL8oTLfi6
+26||1Q1scYZJYU3tWo6EY7iJo-O6nnfAw5qTe
+28||1M4SR8ugY_24xFehu53IGbAoEIeQdOCkt
+29||14E1RH862D9G_MVHNH-NU8dZoG6ZZuSMd
+30||1l54NS6qShXWFzJfjL5F04QCw6Fxud02S
+31||1tpExfSfzglhMaqhDy0aVxgd2LA9bfq5R
+32||1pGvNoD-5l-ylrd1q74ymtKmRdeMBvXxh
+33||1Ry6F6Dndd37xUMGIyvISJC95ynpYreL8
+34||1LaJDrZzoIdcH9MkKOpz5N1Lut30UHtg-
+39||1pvz8v7z6jm41IwxhJwlNVS-86t3tgxGa
+51||1r9Anu_ppbVZ3uivbl9XzeoAvXm3O78qQ
+52||1gK46WpKLVUOIUGo0LWAshfKvensIH-aP
+53||15fZ69vF-fG8d1tkrq0tMvR95q7VrSwIr
+55||1ISDb7FMIenkOZERkLdBPvTTEB8wT1OPr
+56||1dyRJP9Lb5shPm7dwLGcP0r5JwbTjQrCG
+65||1g-lRgJODIDmziixoRRZbhzxvHJlRHDyg
+66||1Dsx0SVYNqf1juZxJKqG0OC3TkrfK2PPZ
+67||1JpKL20lf843cGEWyenWGsOvkBO9y0Ejp
+71||1YSVZcmlzyMmvcWmbzA0b82nLQrPmfN-_
+73||1-fdAVMoTJcJLeQ6oovRjjDzXelydj8zi
+75||16uuLWR2Mz687vojcbJEgPbGjf6xuP2Up
+76||1DGlK5WL_cgzaA5Ud6EcOGZH6bmX6eYmN
+77||1WAo-BOEKK2hIq3hfwt5yOmk3HcfCenF2
+78||1esQVbbpedTEmcx-GwWaTBPefJdbP9kDk
+79||19HTtc7Ry4Lp8TeWgUxfbZEiFuOw7XlVr
+80||1aYqBSy0NS6DONoDqiUzF757tXH-c3UZI
+@ Sikorsky S-76 | Illustrated parts catalog
+00|Front matter|12IgnMEL4hNOVz5EeZwYDUBO21EwXZO9m
+11||1-xE7LpBYN30WFDk_rXqv1Lt9VZM03mpA
+18||1zqqoeO_Fx87yDg_n_BRRpWgw1m98szyR
+21||1EgWjlIw_rMlOrPnPoE3XBzFwwjZD9mpR
+22||1vrIOEpHtSIaqs9DdTmuITyp6Hrh0ltyL
+23||1eqRNM6L21RlrgUB_qZym2pq-4W_m23q0
+24||1_65RmdMkSUg2hhEsd5LlMYC6Y6UWhcZY
+25||1jh9ebQ1MDeERNzPGcp4EG93eGhGCuApe
+26||1DqPBEK_1-q2FsGKDcCcYmC45Tgxu-bal
+28||1Ypjwu0FES08KdHVwK_YfevKyDnqYRAwi
+29||1_mCQJveqgFSe3CsDOvQ2oaKCI8jkqm9a
+30||10RckAsYdD20kxHIiwiuwg4mxGGZAlx-a
+31||1Zcshfmx3h_-oD6EQp7x-8lcn7ceLJJrT
+32||1-g-C8eH2N2jYQGFGKycmDe70fTyZ-OcN
+33||1Ep_Ucl564Juf4F5umaBpoCnn60iS2D7U
+34||1BTL9TGFqewC77UGp03D7VS8k1d7JEPoN
+39||1S2IAhqIhi32Xg6aI8ClvdQXKzzNOoryM
+52||1SZP2M8R6OL-toRr-88zFEP3maoTI2S0V
+53||12YFMP3YQ7TOjvBdva2Sz0pCfN_6IXtON
+55||1ecdZ3kGnWcTf0ke39KGwaaF2X68ikhaO
+56||13I1Wq8oTcyEOq-k-QuuamCRCPnUOdnki
+65||1AgTcnTQdhj1ISLl21ltiJpm5h38bgwJO
+66||1aT72Bo0DKMih9TZ8tWKE8MIoRDnk1Vej
+67||1PtaPoCM7ahM6ht9FrmDS_a_iI4waLytZ
+71||1t76XJf22XrTSrl0vlirj8Ss-6hJbb3k1
+73||1CZooKcGjaiM5TLvUHwIgu6oFVWTk9F7y
+75||1_JazhgPir25J_7LVGevo5S3Piedc89Cc
+76||1JUTMWS3oePz-l1dIfK8JHYA3xPLeShBP
+77||1oCYuCOp9qdQ7Tqoo8b3MUGTQdWv_2QeT
+78||1wESxbMMCQlVhqmETWyX17GcPskVT48IZ
+79||1JHLylYOx-mkUpskhm7Wd96PMVTdnbvBy
+80||1_odRkGuEPnlfafoIif8JI613TDUzfBGX
+@ Sikorsky S-76 | Complete book
+*|Structural repair manual, S-76C|1l_hgSRD1UBYVj34ZSNVqu19ZdA9WYOpr
+*|Wiring manual, S-76C|1iY4W6y4zJVlCgiunQZcq6c1rGxFg2ek8
+*|Flight check procedure manual, S-76C++|1NExpi5qLfRyWH8TEB4_CHtOuz_ekDPve
+*|Turbomeca Arriel 1S1 engine maintenance manual|1dgobtOV_gyhDvIUB88bp275xxZfalZ_r
+*|Turbomeca engine troubleshooting manual|1sZ7_QnH6Db3tOiIFZj03z23bOwqp5geq
+@ Cessna 182 | Complete book
+*|Maintenance manual, Cessna 182/T182 (1997 and on)|1lPWCPo6MnisTMdHE9rRVyO-ZtekswQqD
+*|Checklist, Cessna 182P|1GljUeb1nquwxbzBCNoIQTaFVhBVAj5An
+@ Robinson R22 | Maintenance manual
+@ General | Complete book
+*|Aviation mechanic handbook (2023)|18h2aDEwrP2_k-1eFHUe9-JwcjQLXZk7r
+</script>
 
 <script>
-/* ====== TETAPAN – tampal pautan CSV "Publish to web" tab LOOKER di sini ====== */
-const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSyzbqGBx-sXIXb4QASNWkbz7cQRUSvWBjLUgxGk2NQu-fQ72IFrTzDzyE7QAzrTFBvgamXY0vSYAF3/pub?gid=923506461&single=true&output=csv";
-/* ============================================================================ */
-const JAM_SEDIA = 710, MINGGU = 20, JULAT = 0.10;
-const CATS = [["Mengajar_CAAM","Mengajar CAAM (VK13)"],["Subjek_Lain","Subjek lain"],["Peperiksaan","Peperiksaan (jaga & tanda)"],["Assessor","Assessor amali"],["Tugas_Tambahan","Tugas tambahan (ARVR/SHO/SM)"],["Pengurusan","Pengurusan"],["Jawatankuasa","Jawatankuasa & unit"],["Lain_lain","Lain-lain"]];
-const COLORS = CATS.map((_, i) => `var(--c${i})`);
-const SNAPSHOT = `Sesi,Sesi_Label,Urutan,Pengajar,Nama,Kumpulan,Mengajar_CAAM,Subjek_Lain,Peperiksaan,Assessor,Tugas_Tambahan,Pengurusan,Jawatankuasa,Lain_lain,Jumlah
-12024,1/2024,1,AKMAL,Muhammad Akmal Bin Samsudin,Teras,169.3,0,55,84,40,36,134,0,518.3
-12024,1/2024,1,RUSLI,Rusli Bin Arshad,Teras,298.5,0,35,84,0,20,42,0,479.5
-12024,1/2024,1,SHAHRILL,Mohd Shahrill Bin Zahari,Teras,354.15,0,34.5,84,0,28,58,0,558.65
-12024,1/2024,1,RAIMI,Raimi Azli Bin Zainal Abidin,Teras,260.9,0,52.5,84,40,0,32,0,469.4
-12024,1/2024,1,SUZABAIDI,Suzabaidi Bin Ishak,Teras,279.6,0,28,0,80,0,4,0,391.6
-12024,1/2024,1,AZHARI,Mohd Azhari Bin Zainul,Teras,534.7,0,26.5,0,0,0,38,0,599.2
-12024,1/2024,1,SURESH,Suresh Kumar A/L Murugaya,Teras,568.55,0,28.5,0,0,0,38,0,635.05
-12024,1/2024,1,ZULHISHAM,Ahmad Zulhisham Bin Abdul Wahab,Teras,0,27,20,0,0,112,96,0,255
-12024,1/2024,1,ZETI,Emillia Zeti Binti Abdul Karim,Sokongan,35.1,27,20,0,0,0,4,0,86.1
-12024,1/2024,1,ZANORA,Zanora Binti Abdul Razak,Sokongan,0,27,20,0,0,0,0,0,47
-22024,2/2024,2,AKMAL,Muhammad Akmal Bin Samsudin,Teras,198.15,0,51,84,80,36,134,0,583.15
-22024,2/2024,2,RUSLI,Rusli Bin Arshad,Teras,486.45,0,21,84,0,20,42,0,653.45
-22024,2/2024,2,SHAHRILL,Mohd Shahrill Bin Zahari,Teras,420.2,0,43.5,84,0,28,58,0,633.7
-22024,2/2024,2,RAIMI,Raimi Azli Bin Zainal Abidin,Teras,300.6,0,58.5,84,80,0,22,0,545.1
-22024,2/2024,2,SUZABAIDI,Suzabaidi Bin Ishak,Teras,463.45,0,26,0,150,0,4,0,643.45
-22024,2/2024,2,AZHARI,Mohd Azhari Bin Zainul,Teras,704.6,0,20.5,0,0,0,17,0,742.1
-22024,2/2024,2,SURESH,Suresh Kumar A/L Murugaya,Teras,611.75,0,18.5,0,0,0,21,0,651.25
-22024,2/2024,2,SYAFIQ,Mohd Syafiq Bin Suhaimi,Teras,385.95,0,0,0,0,0,0,0,385.95
-22024,2/2024,2,ZULHISHAM,Ahmad Zulhisham Bin Abdul Wahab,Teras,0,27,20,0,0,112,74,0,233
-22024,2/2024,2,ZETI,Emillia Zeti Binti Abdul Karim,Sokongan,35.1,27,20,0,0,0,4,0,86.1
-22024,2/2024,2,ZANORA,Zanora Binti Abdul Razak,Sokongan,56.5,27,20,0,0,0,0,0,103.5
-12025,1/2025,3,AKMAL,Muhammad Akmal Bin Samsudin,Teras,198.15,0,51,84,80,36,134,0,583.15
-12025,1/2025,3,RUSLI,Rusli Bin Arshad,Teras,315.7,0,21,84,0,20,42,0,482.7
-12025,1/2025,3,SHAHRILL,Mohd Shahrill Bin Zahari,Teras,302.2,0,43.5,84,0,28,58,0,515.7
-12025,1/2025,3,RAIMI,Raimi Azli Bin Zainal Abidin,Teras,182.6,0,58.5,84,80,0,22,0,427.1
-12025,1/2025,3,SUZABAIDI,Suzabaidi Bin Ishak,Teras,217.5,0,30,0,150,0,4,0,401.5
-12025,1/2025,3,AZHARI,Mohd Azhari Bin Zainul,Teras,393.45,0,26.5,0,0,0,17,0,436.95
-12025,1/2025,3,SURESH,Suresh Kumar A/L Murugaya,Teras,393.45,0,24.5,0,0,0,21,0,438.95
-12025,1/2025,3,SYAFIQ,Mohd Syafiq Bin Suhaimi,Teras,202.75,27,0,0,0,0,0,0,229.75
-12025,1/2025,3,ZULHISHAM,Ahmad Zulhisham Bin Abdul Wahab,Teras,0,54,20,0,0,112,74,0,260
-12025,1/2025,3,ZETI,Emillia Zeti Binti Abdul Karim,Sokongan,0,27,20,0,0,0,4,0,51
-12025,1/2025,3,ZANORA,Zanora Binti Abdul Razak,Sokongan,56.5,27,20,0,0,0,0,0,103.5
-22025,2/2025,4,AKMAL,Muhammad Akmal Bin Samsudin,Teras,210.6,0,27,84,80,36,134,0,571.6
-22025,2/2025,4,RUSLI,Rusli Bin Arshad,Teras,268.35,0,15,84,0,20,42,0,429.35
-22025,2/2025,4,SHAHRILL,Mohd Shahrill Bin Zahari,Teras,267.1,0,27.5,84,0,28,58,0,464.6
-22025,2/2025,4,RAIMI,Raimi Azli Bin Zainal Abidin,Teras,140.4,0,32.5,84,140,0,22,0,418.9
-22025,2/2025,4,SUZABAIDI,Suzabaidi Bin Ishak,Teras,218.95,0,24,0,170,0,4,0,416.95
-22025,2/2025,4,AZHARI,Mohd Azhari Bin Zainul,Teras,323.85,0,24.5,0,0,0,17,0,365.35
-22025,2/2025,4,SURESH,Suresh Kumar A/L Murugaya,Teras,323.85,0,30.5,0,0,0,21,0,375.35
-22025,2/2025,4,SYAFIQ,Mohd Syafiq Bin Suhaimi,Teras,323.85,54,0,0,0,0,0,0,377.85
-22025,2/2025,4,ZULHISHAM,Ahmad Zulhisham Bin Abdul Wahab,Teras,0,27,20,0,0,112,74,0,233
-22025,2/2025,4,ZETI,Emillia Zeti Binti Abdul Karim,Sokongan,35.1,27,20,0,0,0,4,0,86.1
-22025,2/2025,4,ZANORA,Zanora Binti Abdul Razak,Sokongan,0,27,20,0,0,0,0,0,47
-12026,1/2026,5,AKMAL,Muhammad Akmal Bin Samsudin,Teras,126.7,0,34,84,50,36,156,0,486.7
-12026,1/2026,5,RUSLI,Rusli Bin Arshad,Teras,368.3,0,24,84,0,20,48,0,544.3
-12026,1/2026,5,SHAHRILL,Mohd Shahrill Bin Zahari,Teras,344.8,0,32.5,84,0,28,64,0,553.3
-12026,1/2026,5,RAIMI,Raimi Azli Bin Zainal Abidin,Teras,196.3,0,34.5,84,128,0,36,0,478.8
-12026,1/2026,5,SUZABAIDI,Suzabaidi Bin Ishak,Teras,126.1,0,28,0,220,0,18,0,392.1
-12026,1/2026,5,AZHARI,Mohd Azhari Bin Zainul,Teras,413.6,0,24.5,0,0,0,15,0,453.1
-12026,1/2026,5,SURESH,Suresh Kumar A/L Murugaya,Teras,419.2,0,22.5,0,0,0,27,0,468.7
-12026,1/2026,5,SYAFIQ,Mohd Syafiq Bin Suhaimi,Teras,296.85,27,0,0,0,0,14,0,337.85
-12026,1/2026,5,ZULHISHAM,Ahmad Zulhisham Bin Abdul Wahab,Teras,0,27,20,0,0,112,84,0,243
-12026,1/2026,5,ZETI,Emillia Zeti Binti Abdul Karim,Sokongan,35.1,27,20,0,0,0,14,0,96.1
-12026,1/2026,5,ZANORA,Zanora Binti Abdul Razak,Sokongan,0,27,20,0,0,0,10,0,57
-22026,2/2026,6,AKMAL,Muhammad Akmal Bin Samsudin,Teras,252.2,0,55,84,50,43,123,84,691.2
-22026,2/2026,6,RUSLI,Rusli Bin Arshad,Teras,399.65,0,36,84,0,20,64,22,625.65
-22026,2/2026,6,SHAHRILL,Mohd Shahrill Bin Zahari,Teras,435.2,0,56.5,84,0,14,70,20,679.7
-22026,2/2026,6,RAIMI,Raimi Azli Bin Zainal Abidin,Teras,245.7,0,53.5,84,128,0,36,10,557.2
-22026,2/2026,6,SUZABAIDI,Suzabaidi Bin Ishak,Teras,0,0,20,0,220,0,42,10,292
-22026,2/2026,6,AZHARI,Mohd Azhari Bin Zainul,Teras,508.3,0,22.5,0,0,0,20,10,560.8
-22026,2/2026,6,SURESH,Suresh Kumar A/L Murugaya,Teras,501.45,0,30.5,0,0,0,24,10,565.95
-22026,2/2026,6,SYAFIQ,Mohd Syafiq Bin Suhaimi,Teras,417.95,27,0,0,0,0,14,22,480.95
-22026,2/2026,6,ZULHISHAM,Ahmad Zulhisham Bin Abdul Wahab,Teras,0,27,20,0,0,112,82,34,275
-22026,2/2026,6,SHAIK,Shaik Mohamed Bin Mohamed Yusoff,Sokongan,0,0,0,84,0,0,0,46,130
-22026,2/2026,6,ZETI,Emillia Zeti Binti Abdul Karim,Sokongan,35.1,27,20,0,0,0,14,10,106.1
-22026,2/2026,6,ZANORA,Zanora Binti Abdul Razak,Sokongan,56.5,27,20,0,0,0,10,16,129.5
-12027,1/2027,7,AKMAL,Muhammad Akmal Bin Samsudin,Teras,204.4,0,51,84,50,42,126,78,635.4
-12027,1/2027,7,RUSLI,Rusli Bin Arshad,Teras,286.65,0,43,84,0,20,42,22,497.65
-12027,1/2027,7,SHAHRILL,Mohd Shahrill Bin Zahari,Teras,290.2,0,57.5,84,0,28,96,20,575.7
-12027,1/2027,7,RAIMI,Raimi Azli Bin Zainal Abidin,Teras,105.3,0,60.5,84,224,0,34,10,517.8
-12027,1/2027,7,SUZABAIDI,Suzabaidi Bin Ishak,Teras,315.55,0,40,0,188,0,28,10,581.55
-12027,1/2027,7,AZHARI,Mohd Azhari Bin Zainul,Teras,429.9,0,26.5,0,0,0,26,10,492.4
-12027,1/2027,7,SURESH,Suresh Kumar A/L Murugaya,Teras,384.9,0,24.5,0,0,0,30,10,449.4
-12027,1/2027,7,SYAFIQ,Mohd Syafiq Bin Suhaimi,Teras,268,0,24.5,0,0,0,44,22,358.5
-12027,1/2027,7,ZULHISHAM,Ahmad Zulhisham Bin Abdul Wahab,Teras,0,195.1,20,0,40,112,80,34,481.1
-12027,1/2027,7,SHAIK,Shaik Mohamed Bin Mohamed Yusoff,Sokongan,0,35.1,0,84,0,0,0,34,153.1
-12027,1/2027,7,ZETI,Emillia Zeti Binti Abdul Karim,Sokongan,35.1,80,20,0,0,0,14,10,159.1
-12027,1/2027,7,ZANORA,Zanora Binti Abdul Razak,Sokongan,0,35.1,20,0,40,0,10,16,121.1
-12027,1/2027,7,NURAFIQAH,Nur Afiqah Binti Nizar,Teras,153.1,70.2,0,0,0,0,0,0,223.3`;
-const SNAPSHOT_DATE = "22 Dis 2026";
+{
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 
-const $ = (id) => document.getElementById(id);
-const f1 = (v) => (v == null || isNaN(v)) ? "–" : v.toLocaleString("en-MY", {minimumFractionDigits:1, maximumFractionDigits:1});
-const f0 = (v) => (v == null || isNaN(v)) ? "–" : Math.round(v).toLocaleString("en-MY");
-const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
-const svgEl = (tag, attrs = {}) => { const e = document.createElementNS("http://www.w3.org/2000/svg", tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+// Chapter: [name, extra search words]
+const GROUPS=[
+ ['Aircraft general',{'00':['General','introduction front matter'],'05':['Time limits and maintenance checks','inspection leak'],'06':['Dimensions and areas','station zone'],'07':['Lifting and shoring','jacking jack hoist'],'08':['Leveling and weighing','weight balance'],'09':['Towing and taxiing','tow bar'],'10':['Parking and mooring','tie down storage'],'11':['Placards and markings','label decal'],'12':['Servicing','refuel oil nitrogen oxygen water lubrication'],'18':['Vibration analysis','helicopter track balance'],'20':['Standard practices','wiring torque swpm bonding connector crimp']}],
+ ['Airframe systems',{'21':['Air conditioning','pressurization cabin pack cooling'],'22':['Auto flight','autopilot yaw damper'],'23':['Communications','radio vhf hf intercom static'],'24':['Electrical power','battery generator alternator inverter bus'],'25':['Equipment and furnishings','seat galley emergency life raft'],'26':['Fire protection','extinguisher smoke detector'],'27':['Flight controls','aileron elevator rudder flap trim spoiler'],'28':['Fuel','tank pump'],'29':['Hydraulic power','pump reservoir accumulator'],'30':['Ice and rain protection','anti-ice deice wiper pitot heat boot'],'31':['Indicating and recording systems','instrument fdr clock warning'],'32':['Landing gear','wheel tyre tire brake strut steering shock'],'33':['Lights','lamp strobe beacon'],'34':['Navigation','ils vor adf gps radar pitot static altimeter compass'],'35':['Oxygen','mask cylinder'],'36':['Pneumatic','bleed air duct'],'38':['Water and waste','toilet lavatory potable'],'39':['Electrical panels and components','circuit breaker relay'],'46':['Systems integration and display','avionics screen'],'49':['Airborne auxiliary power','apu']}],
+ ['Structures',{'51':['Structures','sheet metal rivet corrosion repair'],'52':['Doors','canopy hatch'],'53':['Fuselage','frame skin stringer'],'54':['Nacelles and pylons','engine compartment mount'],'55':['Stabilizers','tail fin elevator'],'56':['Windows','windshield'],'57':['Wings','spar rib']}],
+ ['Propeller and rotors',{'61':['Propellers','blade governor pitch'],'65':['Rotors','main rotor tail rotor blade hub helicopter'],'66':['Powertrain','gearbox transmission drive shaft helicopter'],'67':['Rotor flight controls','cyclic collective swashplate helicopter']}],
+ ['Power plant',{'71':['Power plant','cowling mount'],'72':['Engine','turbine compressor ground run'],'73':['Engine fuel and control','fcu governor nozzle'],'74':['Ignition','igniter exciter'],'75':['Engine air','bleed cooling'],'76':['Engine controls','throttle power lever'],'77':['Engine indicating','torque egt itt tachometer'],'78':['Exhaust','thrust reverser'],'79':['Oil','lubrication chip detector'],'80':['Starting','starter']}]
+];
+const CH=Object.assign({},...GROUPS.map(g=>g[1]));
 
-let ROWS = [], STATE = { sesi: "", kump: "Semua", peng: "" }, SORT = { key: "Jumlah", dir: -1 };
-
-function parseCSV(text) {
-  const out = []; let row = [], cur = "", q = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    if (q) { if (c === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else q = false; } else cur += c; }
-    else if (c === '"') q = true;
-    else if (c === ",") { row.push(cur); cur = ""; }
-    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cur); out.push(row); row = []; cur = ""; }
-    else cur += c;
-  }
-  if (cur !== "" || row.length) { row.push(cur); out.push(row); }
-  const head = out.shift().map((h) => h.trim());
-  return out.filter((r) => r.some((x) => x.trim() !== "")).map((r) => Object.fromEntries(head.map((h, i) => [h, (r[i] ?? "").trim()])));
+// Read the library list
+const docs=[],fleet=[];
+let plane='',kind='';
+for(const raw of $('data').textContent.split('\n')){
+  const line=raw.trim(); if(!line)continue;
+  if(line[0]==='@'){[plane,kind]=line.slice(1).split('|').map(s=>s.trim());if(!fleet.includes(plane))fleet.push(plane);continue}
+  const [c,t,id]=line.split('|').map(s=>s.trim()); if(!id)continue;
+  const ch=c==='*'?[]:c.split(',').map(s=>s.trim().padStart(2,'0'));
+  for(const n of ch)if(!CH[n]){CH[n]=['Chapter '+n,''];GROUPS[4][1][n]=CH[n]}
+  docs.push({plane,kind,ch,id,title:t||(CH[ch[0]]||[''])[0]});
 }
-const num = (v) => { const n = parseFloat(String(v).replace(/,/g, "")); return isNaN(n) ? 0 : n; };
+const chapters=Object.keys(CH).filter(n=>docs.some(d=>d.ch.includes(n))).sort();
+const short=p=>p.replace(/^(Boeing|Pilatus|Sikorsky|Cessna|Robinson) /,'');
+$('count').textContent=docs.length+' PDFs across '+chapters.length+' ATA chapters.';
 
-function prepare(raw) {
-  const rows = raw.filter((r) => r.Pengajar && r.Sesi).map((r) => {
-    const o = { Sesi: r.Sesi, Sesi_Label: r.Sesi_Label || (r.Sesi[0] + "/" + r.Sesi.slice(1)), Urutan: num(r.Urutan), Pengajar: r.Pengajar, Nama: r.Nama || r.Pengajar, Kumpulan: r.Kumpulan || "Teras" };
-    for (const [k] of CATS) o[k] = num(r[k]);
-    o.Jumlah = r.Jumlah !== undefined && r.Jumlah !== "" ? num(r.Jumlah) : CATS.reduce((s, [k]) => s + o[k], 0);
-    return o;
-  });
-  const bySesi = {};
-  rows.forEach((r) => (bySesi[r.Sesi] ||= []).push(r));
-  for (const s in bySesi) {
-    const t = bySesi[s].filter((r) => r.Kumpulan === "Teras");
-    const avg = t.length ? t.reduce((a, r) => a + r.Jumlah, 0) / t.length : 0;
-    bySesi[s].forEach((r) => {
-      r.Purata = avg; r.Jam_Minggu = r.Jumlah / MINGGU; r.Baki = JAM_SEDIA - r.Jumlah; r.Pct = r.Jumlah / JAM_SEDIA;
-      r.Beza = r.Kumpulan === "Teras" && avg ? (r.Jumlah - avg) / avg : null;
-      r.Status = r.Kumpulan !== "Teras" ? "Sokongan" : r.Jumlah > avg * (1 + JULAT) ? "Tinggi" : r.Jumlah < avg * (1 - JULAT) ? "Rendah" : "Seimbang";
+// Remembered aircraft choice
+let pick='';
+try{pick=sessionStorage.getItem('plane')||''}catch{}
+if(!fleet.includes(pick))pick='';
+const mine=d=>!pick||d.plane===pick;
+
+const names=['',...fleet.filter(f=>f!=='General')];
+$('fleet').append(...names.map(f=>{
+  const b=el('button',{type:'button',textContent:f||'All aircraft'});
+  b.onclick=()=>{pick=f;try{sessionStorage.setItem('plane',f)}catch{}home()};
+  return b}));
+
+const docLink=(d,sub)=>el('a',{className:'doc',href:'#doc-'+d.id},d.title,el('small',{textContent:sub}));
+const norm=s=>s.toLowerCase();
+
+function home(){
+  [...$('fleet').children].forEach((b,i)=>b.setAttribute('aria-pressed',names[i]===pick));
+  const words=norm($('find').value).replace(/\bata\b|\bchapter\b/g,' ').split(/\s+/).filter(Boolean);
+  const hitCh=n=>words.every(w=>/^\d+$/.test(w)?n===w.padStart(2,'0'):norm(CH[n].join(' ')).includes(w));
+  const hitDoc=d=>words.every(w=>norm([d.title,d.kind,d.plane].join(' ')).includes(w));
+  const out=[];
+  for(const [name,set] of GROUPS){
+    const tiles=Object.keys(set).sort().filter(n=>hitCh(n)&&docs.some(d=>mine(d)&&d.ch.includes(n))).map(n=>{
+      const ds=docs.filter(d=>mine(d)&&d.ch.includes(n));
+      const who=pick?ds.length+(ds.length===1?' PDF':' PDFs'):[...new Set(ds.map(d=>short(d.plane)))].join(', ');
+      return el('a',{className:'tile',href:'#ata-'+n},el('b',{textContent:n}),el('span',{textContent:CH[n][0]}),el('small',{textContent:who}));
     });
+    if(tiles.length)out.push(el('section',{className:'grp'},el('h2',{textContent:name}),el('div',{className:'tiles'},...tiles)));
   }
-  return rows;
-}
-
-async function load() {
-  const st = $("status"); st.hidden = true; st.className = "status";
-  let text = null, src = "";
-  const url = new URLSearchParams(location.search).get("csv") || CSV_URL;
-  if (url) {
-    try {
-      const res = await fetch(url + (url.includes("?") ? "&" : "?") + "_t=" + Date.now(), { cache: "no-store" });
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      text = await res.text();
-      if (/^\s*</.test(text)) throw new Error("bukan CSV (semak pautan Publish to web)");
-      src = "live";
-    } catch (e) { st.hidden = false; st.classList.add("warn"); st.textContent = "Tidak dapat membaca Google Sheet (" + e.message + "). Memaparkan salinan data " + SNAPSHOT_DATE + "."; }
+  const hasTiles=out.length>0;
+  const section=(title,list,sub)=>el('section',{className:'grp'},el('h2',{textContent:title}),el('ul',{className:'books'},...list.map(d=>el('li',{},docLink(d,sub(d))))));
+  // Named documents that match a search, such as task cards
+  if(words.length){
+    const found=docs.filter(d=>mine(d)&&d.ch.length&&d.title!==CH[d.ch[0]][0]&&hitDoc(d));
+    if(found.length)out.unshift(section('Matching documents',found,d=>d.plane+', '+d.kind));
   }
-  if (!text) { text = SNAPSHOT; src = "snapshot"; if (!url) { st.hidden = false; st.classList.add("warn"); st.textContent = "Pautan CSV belum ditetapkan – memaparkan salinan data " + SNAPSHOT_DATE + ". Tampal pautan Publish to web dalam CSV_URL (index.html)."; } }
-  ROWS = prepare(parseCSV(text));
-  $("foot").textContent = (src === "live" ? "Data langsung dari Google Sheet · dimuat " : "Salinan data " + SNAPSHOT_DATE + " · dipapar ") + new Date().toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short" });
-  buildSesi(); render();
+  const books=docs.filter(d=>!d.ch.length&&(mine(d)||(d.plane==='General'&&!words.length))&&hitDoc(d));
+  const own=books.some(d=>d.plane!=='General');
+  if(books.length)out.push(section('Complete books, not split by chapter',books,d=>d.plane==='General'?'All aircraft':d.plane));
+  if(pick&&!words.length&&!docs.some(mine))out.unshift(el('p',{className:'msg',textContent:'There are no '+pick+' manuals in the library yet.'}));
+  else if(pick&&!words.length&&!hasTiles&&own)out.unshift(el('p',{className:'msg',textContent:'The '+pick+' manual is one complete PDF. Open it below, then use its contents page to reach the ATA chapter.'}));
+  if(!out.length)out.push(el('p',{className:'msg',textContent:'Nothing matches that search. Try a chapter number such as 32, a system such as fuel, or choose All aircraft.'}));
+  $('main').replaceChildren(...out);
 }
 
-function sessions() {
-  const m = new Map(); ROWS.forEach((r) => m.set(r.Sesi, r)); return [...m.values()].sort((a, b) => a.Urutan - b.Urutan || a.Sesi.localeCompare(b.Sesi));
+let open='';
+function show(d){
+  open=d?d.id:'';
+  document.querySelectorAll('#list .doc').forEach(a=>a.setAttribute('aria-current',a.dataset.id===open));
+  $('vopen').hidden=!d;
+  if(!d){$('vname').textContent='';$('frame').replaceChildren(el('p',{textContent:'Choose a manual from the list.'}));return}
+  $('vname').textContent=d.plane+': '+d.title;
+  $('vopen').href='https://drive.google.com/file/d/'+d.id+'/view';
+  $('frame').replaceChildren(el('p',{textContent:'Loading the PDF. Large manuals take a few seconds.'}),
+    el('iframe',{src:'https://drive.google.com/file/d/'+d.id+'/preview',title:d.title,allow:'fullscreen',allowFullscreen:true}));
 }
-function buildSesi() {
-  const s = sessions(), sel = $("fSesi"); sel.replaceChildren(...s.map((r) => new Option("Sesi " + r.Sesi_Label, r.Sesi)));
-  const q = new URLSearchParams(location.search).get("sesi");
-  STATE.sesi = s.some((r) => r.Sesi === STATE.sesi) ? STATE.sesi : (s.some((r) => r.Sesi === q) ? q : (s.length ? s[s.length - 1].Sesi : ""));
-  sel.value = STATE.sesi;
-}
-function current() { return ROWS.filter((r) => r.Sesi === STATE.sesi); }
-function shown() { return current().filter((r) => STATE.kump === "Semua" || r.Kumpulan === STATE.kump); }
 
-function render() {
-  const cur = current(), teras = cur.filter((r) => r.Kumpulan === "Teras");
-  const ps = $("fPeng"); ps.replaceChildren(new Option("— Pilih pengajar —", ""), ...[...cur].sort((a, b) => a.Pengajar.localeCompare(b.Pengajar)).map((r) => new Option(r.Pengajar + (r.Kumpulan === "Sokongan" ? " (Sokongan)" : ""), r.Pengajar)));
-  if (!cur.some((r) => r.Pengajar === STATE.peng)) STATE.peng = ""; ps.value = STATE.peng;
-  // KPIs
-  if (teras.length) {
-    const avg = teras[0].Purata, hi = teras.reduce((a, b) => b.Jumlah > a.Jumlah ? b : a), lo = teras.reduce((a, b) => b.Jumlah < a.Jumlah ? b : a);
-    const bal = teras.filter((r) => r.Status === "Seimbang").length;
-    $("kAvg").textContent = f1(avg); $("kAvgSub").textContent = "jam / semester · " + f1(avg / MINGGU) + " jam/minggu";
-    $("kMax").textContent = f1(hi.Jumlah); $("kMaxSub").textContent = hi.Pengajar + " · " + f1(hi.Jam_Minggu) + " jam/minggu";
-    $("kMin").textContent = f1(lo.Jumlah); $("kMinSub").textContent = lo.Pengajar + " · " + f1(lo.Jam_Minggu) + " jam/minggu";
-    $("kGap").textContent = f1(hi.Jumlah - lo.Jumlah); $("kGapSub").textContent = "jam · " + f1((hi.Jumlah - lo.Jumlah) / avg * 100) + "% daripada purata";
-    const lede = $("lede"); lede.replaceChildren();
-    lede.append("Sesi ", el("b", {}, cur[0].Sesi_Label), ": purata beban kumpulan Teras ialah ", el("b", {}, f1(avg)), " jam semester (", el("b", {}, f1(avg / MINGGU)), " jam seminggu). ",
-      el("b", {}, String(bal)), " daripada ", el("b", {}, String(teras.length)), " pengajar Teras dalam julat seimbang (±10%); paling tinggi ", el("b", {}, hi.Pengajar), ", paling rendah ", el("b", {}, lo.Pengajar), ".");
+function read(n,first){
+  const all=n?docs.filter(d=>d.ch.includes(n)):docs.filter(d=>!d.ch.length);
+  let list=all.filter(d=>mine(d)||d===first); if(!list.length)list=all;
+  $('rtitle').replaceChildren(...(n?[el('em',{textContent:'ATA '+n}),CH[n][0]]:['Complete books']));
+  document.title=(n?'ATA '+n+' '+CH[n][0]:'Complete books')+' | AMT ADTECSA Library';
+  const i=chapters.indexOf(n);
+  for(const [id,t] of [['prev',chapters[i-1]],['next',chapters[i+1]]]){
+    $(id).hidden=!n;$(id).setAttribute('aria-disabled',!t);
+    if(t)$(id).href='#ata-'+t;else $(id).removeAttribute('href');
   }
-  drawBar(); drawTrend(); drawPie(); drawLoadList(); drawDetail(); drawTT();
-}
-
-function tipShow(box, tip, ev, lines) {
-  tip.replaceChildren(...lines); tip.hidden = false;
-  const r = box.getBoundingClientRect(); let x = ev.clientX - r.left + 12, y = ev.clientY - r.top + 12;
-  x = Math.min(x, box.clientWidth - tip.offsetWidth - 4); tip.style.left = Math.max(0, x) + "px"; tip.style.top = y + "px";
-}
-function pick(p) { STATE.peng = STATE.peng === p ? "" : p; render(); }
-
-function drawBar() {
-  const box = $("cBar"); box.replaceChildren();
-  const rows = [...shown()].sort((a, b) => b.Jumlah - a.Jumlah);
-  if (!rows.length) { box.append(el("p", { class: "note" }, "Tiada data untuk sesi ini.")); return; }
-  const W = box.clientWidth || 700, rowH = 28, H = rows.length * rowH + 30, mL = 92, mR = 56;
-  const max = Math.max(...rows.map((r) => r.Jumlah), rows[0].Purata) * 1.05;
-  const x = (v) => mL + (v / max) * (W - mL - mR);
-  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": "Carta bar bertindan beban setiap pengajar" });
-  const step = max > 600 ? 200 : 100;
-  for (let t = 0; t <= max; t += step) {
-    svg.append(svgEl("line", { x1: x(t), x2: x(t), y1: 0, y2: H - 22, stroke: "var(--line)" }));
-    const tx = svgEl("text", { x: x(t), y: H - 6, "text-anchor": "middle", class: "axis", fill: "var(--muted)", "font-size": 11 }); tx.textContent = t; svg.append(tx);
-  }
-  const tip = el("div", { class: "tip" }); tip.hidden = true;
-  rows.forEach((r, i) => {
-    const y = i * rowH + 4, h = rowH - 8; let acc = 0;
-    const lab = svgEl("text", { x: mL - 8, y: y + h / 2 + 4, "text-anchor": "end", "font-weight": r.Pengajar === STATE.peng ? 700 : 400, style: "cursor:pointer" }); lab.textContent = r.Pengajar; lab.onclick = () => pick(r.Pengajar); svg.append(lab);
-    CATS.forEach(([k, name], ci) => {
-      if (!r[k]) return;
-      const rect = svgEl("rect", { x: x(acc), y, width: Math.max(0, x(acc + r[k]) - x(acc)), height: h, fill: COLORS[ci], opacity: !STATE.peng || STATE.peng === r.Pengajar ? 1 : 0.3, style: "cursor:pointer" });
-      rect.onmousemove = (ev) => tipShow(box, tip, ev, [el("b", {}, r.Pengajar), el("div", {}, name + ": " + f1(r[k]) + " jam"), el("div", {}, "Jumlah " + f1(r.Jumlah) + " · " + f1(r.Jam_Minggu) + " jam/minggu")]);
-      rect.onmouseleave = () => (tip.hidden = true); rect.onclick = () => pick(r.Pengajar);
-      svg.append(rect); acc += r[k];
-    });
-    const v = svgEl("text", { x: x(r.Jumlah) + 5, y: y + h / 2 + 4, fill: "var(--muted)", "font-size": 11 }); v.textContent = f1(r.Jumlah); svg.append(v);
-  });
-  const ax = x(rows[0].Purata);
-  svg.append(svgEl("line", { x1: ax, x2: ax, y1: 0, y2: H - 22, stroke: "var(--fg)", "stroke-dasharray": "4 3", "stroke-width": 1.5 }));
-  const at = svgEl("text", { x: ax, y: H - 6, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: "var(--fg)" }); at.textContent = "purata " + f0(rows[0].Purata); svg.append(at);
-  box.append(svg, tip);
-  const lg = $("legend"); if (!lg.children.length) CATS.forEach(([, n], i) => { const li = el("li"); li.append(el("span", { class: "sw", style: "background:" + COLORS[i] }), n); lg.append(li); });
-}
-
-function drawTrend() {
-  const box = $("cTrend"); box.replaceChildren();
-  const ss = sessions(); if (!ss.length) return;
-  const teras = ROWS.filter((r) => r.Kumpulan === "Teras");
-  const people = [...new Set(teras.map((r) => r.Pengajar))];
-  const W = box.clientWidth || 500, H = 300, m = { l: 44, r: 16, t: 14, b: 28 };
-  const max = Math.max(...teras.map((r) => r.Jumlah)) * 1.08;
-  const x = (i) => m.l + (ss.length === 1 ? (W - m.l - m.r) / 2 : i * (W - m.l - m.r) / (ss.length - 1));
-  const y = (v) => H - m.b - (v / max) * (H - m.t - m.b);
-  const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": "Carta garis trend jumlah beban kumpulan Teras" });
-  const step = max > 600 ? 200 : 100;
-  for (let t = 0; t <= max; t += step) {
-    svg.append(svgEl("line", { x1: m.l, x2: W - m.r, y1: y(t), y2: y(t), stroke: "var(--line)" }));
-    const tx = svgEl("text", { x: m.l - 6, y: y(t) + 4, "text-anchor": "end", fill: "var(--muted)", "font-size": 11 }); tx.textContent = t; svg.append(tx);
-  }
-  const every = Math.ceil(ss.length / Math.max(1, Math.floor((W - m.l - m.r) / 52)));
-  ss.forEach((s, i) => { if (i % every) return; const tx = svgEl("text", { x: x(i), y: H - 8, "text-anchor": "middle", fill: "var(--muted)", "font-size": 11 }); tx.textContent = s.Sesi_Label; svg.append(tx); });
-  const tip = el("div", { class: "tip" }); tip.hidden = true;
-  const palette = ["#1f3864","#2e75b6","#70ad47","#f4a261","#e76f51","#8e44ad","#16a085","#c0392b","#7f8c8d","#d4a017"];
-  people.forEach((p, pi) => {
-    const pts = ss.map((s, i) => { const r = teras.find((q) => q.Sesi === s.Sesi && q.Pengajar === p); return r ? [x(i), y(r.Jumlah), r] : null; });
-    const on = !STATE.peng || STATE.peng === p, col = STATE.peng ? (STATE.peng === p ? "#2e75b6" : "#b8c0cc") : palette[pi % palette.length];
-    let d = "", pen = false; pts.forEach((q) => { if (!q) { pen = false; return; } d += (pen ? "L" : "M") + q[0] + "," + q[1]; pen = true; });
-    svg.append(svgEl("path", { d, fill: "none", stroke: col, "stroke-width": STATE.peng === p ? 3 : 1.6, opacity: on ? 1 : 0.6 }));
-    pts.forEach((q) => { if (!q) return; const c = svgEl("circle", { cx: q[0], cy: q[1], r: STATE.peng === p ? 4.5 : 3, fill: col, style: "cursor:pointer" });
-      c.onmousemove = (ev) => tipShow(box, tip, ev, [el("b", {}, p), el("div", {}, "Sesi " + q[2].Sesi_Label + ": " + f1(q[2].Jumlah) + " jam")]); c.onmouseleave = () => (tip.hidden = true); c.onclick = () => pick(p); svg.append(c); });
-  });
-  box.append(svg, tip);
-}
-
-function drawDetail() {
-  const box = $("detail"); box.replaceChildren();
-  const r = current().find((q) => q.Pengajar === STATE.peng);
-  if (!r) { box.append(el("p", { class: "note" }, "Pilih pengajar di atas, atau klik bar / baris jadual.")); return; }
-  box.append(el("p", { style: "font-size:18px;font-weight:600;margin:0" }, r.Nama));
-  box.append(el("p", { class: "note" }, `${r.Pengajar} · ${r.Kumpulan} · Sesi ${r.Sesi_Label} · ${f1(r.Jumlah)} jam/sem · ${f1(r.Jam_Minggu)} jam/minggu · ${r.Status}`));
-  const rows = el("div", { class: "rows" }), mx = Math.max(1, ...CATS.map(([k]) => r[k]));
-  CATS.forEach(([k, n], i) => { const row = el("div", { class: "row" }), bar = el("div", { class: "bar" }), fill = el("i", { style: `width:${100 * r[k] / mx}%;background:${COLORS[i]}` }); bar.append(fill); row.append(el("span", {}, n), bar, el("b", {}, r[k] ? f1(r[k]) : "–")); rows.append(row); });
-  const b = el("button", {}, "Kosongkan pilihan"); b.onclick = () => pick(r.Pengajar);
-  box.append(rows, b);
-}
-
-
-/* ====== JADUAL WAKTU (dijana daripada Jadual_AMT_Sesi_1-2027_rev08.xlsx) ====== */
-const TT = {"sesi":"12027","staff":{"SURESH":{"g":{"A|0|3":[{"c":"VK13-11-03","n":"ELECTRICAL FUNDAMENTALS (M03)","k":"Sem 1","v":"Avionic Lab"}],"A|0|4":[{"c":"VK13-11-09","n":"WIRING PRACTICE (P04)","k":"Sem 1","v":"Avionic Lab"}],"A|4|4":[{"c":"VK13-11-08","n":"NON-METALLIC STRUCTURE REPAIR (P03)","k":"Sem 1","v":"Sheet Metal Workshop"}],"B|0|3":[{"c":"VK13-11-03","n":"ELECTRICAL FUNDAMENTALS (M03)","k":"Sem 1","v":"Avionic Lab"}],"B|0|4":[{"c":"VK13-11-09","n":"WIRING PRACTICE (P04)","k":"Sem 1","v":"Avionic Lab"}],"B|4|4":[{"c":"VK13-11-08","n":"NON-METALLIC STRUCTURE REPAIR (P03)","k":"Sem 1","v":"Sheet Metal Workshop"}],"A|0|1":[{"c":"VK13-22-01","n":"MAINTENANCE PRACTICES (M07)","k":"Sem 2A","v":"CR 21"}],"B|0|1":[{"c":"VK13-22-01","n":"MAINTENANCE PRACTICES (M07)","k":"Sem 2A","v":"CR 21"}],"A|0|2":[{"c":"VK13-22-01","n":"MAINTENANCE PRACTICES (M07)","k":"Sem 2A","v":"CR 21"}],"B|0|2":[{"c":"VK13-22-01","n":"MAINTENANCE PRACTICES (M07)","k":"Sem 2A","v":"CR 21"}],"A|1|3":[{"c":"VK13-22-04","n":"AIRCRAFT ELECTRICAL MAINTENANCE (P06)","k":"Sem 2A","v":"Hangar 1"}],"B|1|3":[{"c":"VK13-22-04","n":"AIRCRAFT ELECTRICAL MAINTENANCE (P06)","k":"Sem 2A","v":"Hangar 1"}],"A|1|4":[{"c":"VK13-22-04","n":"AIRCRAFT ELECTRICAL MAINTENANCE (P06)","k":"Sem 2A","v":"Hangar 1"}],"B|1|4":[{"c":"VK13-22-04","n":"AIRCRAFT ELECTRICAL MAINTENANCE (P06)","k":"Sem 2A","v":"Hangar 1"}],"A|2|1":[{"c":"VK13-22-03","n":"AVIATION LEGISLATION (M10)","k":"Sem 2B","v":"CR 22"}],"B|2|1":[{"c":"VK13-22-03","n":"AVIATION LEGISLATION (M10)","k":"Sem 2B","v":"CR 22"}],"A|2|2":[{"c":"VK13-22-03","n":"AVIATION LEGISLATION (M10)","k":"Sem 2B","v":"CR 22"}],"B|2|2":[{"c":"VK13-22-03","n":"AVIATION LEGISLATION (M10)","k":"Sem 2B","v":"CR 22"}],"A|2|3":[{"c":"VK13-22-07","n":"AIRCRAFT STRUCTURES MAINTENANCE (P10)","k":"Sem 2B","v":"Sheet Metal Workshop"}],"B|2|3":[{"c":"VK13-22-07","n":"AIRCRAFT STRUCTURES MAINTENANCE (P10)","k":"Sem 2B","v":"Sheet Metal Workshop"}],"A|2|4":[{"c":"VK13-22-07","n":"AIRCRAFT STRUCTURES MAINTENANCE (P10)","k":"Sem 2B","v":"Sheet Metal Workshop"}],"B|2|4":[{"c":"VK13-22-07","n":"AIRCRAFT STRUCTURES MAINTENANCE (P10)","k":"Sem 2B","v":"Sheet Metal Workshop"}],"A|3|1":[{"c":"VK13-41-01","n":"HUMAN FACTORS (M09)","k":"Sem 4","v":"Classroom A380"}],"A|4|1":[{"c":"VK13-41-01","n":"HUMAN FACTORS (M09)","k":"Sem 4","v":"Classroom A380"}]},"sm":[]},"ZULHISHAM":{"g":{"B|1|0":[{"c":"Z-009-3","n":"CORE ABILITIES L3","k":"Sem 1","v":"Bilik Seminar 1"}],"B|1|1":[{"c":"Z-009-3","n":"CORE ABILITIES L3","k":"Sem 1","v":"Bilik Seminar 1"}],"B|2|1":[{"c":"Z-009-3","n":"CORE ABILITIES L3","k":"Sem 1","v":"Bilik Seminar 1"}],"B|2|2":[{"c":"Z-009-3","n":"CORE ABILITIES L3","k":"Sem 1","v":"Bilik Seminar 1"}],"B|2|3":[{"c":"Z-009-3","n":"CORE ABILITIES L3","k":"Sem 1","v":"Bilik Seminar 1"}],"B|2|4":[{"c":"Z-009-3","n":"CORE ABILITIES L3","k":"Sem 1","v":"Bilik Seminar 1"}],"A|3|2":[{"c":"Z-009-4","n":"CORE ABILITIES L4 / ASSESSMENT","k":"Sem 2A + 2B","v":"Bilik Seminar 1 / Bilik Assessment"}],"A|3|3":[{"c":"Z-009-4","n":"CORE ABILITIES L4 / ASSESSMENT","k":"Sem 2A + 2B","v":"Bilik Seminar 1 / Bilik Assessment"}],"B|3|2":[{"c":"Z-009-4","n":"CORE ABILITIES L4 / ASSESSMENT","k":"Sem 2A + 2B","v":"Bilik Seminar 1 / Bilik Assessment"}],"B|3|3":[{"c":"Z-009-4","n":"CORE ABILITIES L4 / ASSESSMENT","k":"Sem 2A + 2B","v":"Bilik Seminar 1 / Bilik Assessment"}],"A|4|4":[{"c":"Z-009-4","n":"CORE ABILITIES L4 / ASSESSMENT","k":"Sem 2A + 2B","v":"Bilik Seminar 1 / Bilik Assessment"}],"B|4|4":[{"c":"Z-009-4","n":"CORE ABILITIES L4 / ASSESSMENT","k":"Sem 2A + 2B","v":"Bilik Seminar 1 / Bilik Assessment"}],"A|1|0":[{"c":"ENT 4131","n":"ENTREPRENEURSHIP","k":"Sem 4","v":"Classroom A380"}],"A|2|0":[{"c":"ENT 4131","n":"ENTREPRENEURSHIP","k":"Sem 4","v":"Classroom A380"}]},"sm":[{"d":1,"f":15,"t":17,"c":"GDE041","n":"DIGITAL ENTREPRENEURSHIP"}]},"ZANORA":{"g":{"A|0|0":[{"c":"PH2081","n":"PHYSICS 2","k":"Sem 2A","v":"CR 21"}],"B|0|0":[{"c":"PH2081","n":"PHYSICS 2","k":"Sem 2A","v":"CR 21"}]},"sm":[{"d":1,"f":12,"t":15,"c":"CNC201","n":"NSC CORE ABILITIES LEVEL 2"}]},"REZAWATY":{"g":{"A|3|0":[{"c":"IT1061","n":"COMPUTER APPLICATION","k":"Sem 1","v":"Makmal Komputer"}],"B|3|0":[{"c":"IT1061","n":"COMPUTER APPLICATION","k":"Sem 1","v":"Makmal Komputer"}]},"sm":[]},"KHAIRUNNISA":{"g":{"A|2|0":[{"c":"TE1091","n":"TECHNICAL ENGLISH 1","k":"Sem 1","v":"Avionic Lab"}],"B|2|0":[{"c":"TE1091","n":"TECHNICAL ENGLISH 1","k":"Sem 1","v":"Avionic Lab"}],"A|1|0":[{"c":"TE2091","n":"TECHNICAL ENGLISH 2","k":"Sem 2A + 2B","v":"Bilik Seminar 2"}],"B|1|0":[{"c":"TE2091","n":"TECHNICAL ENGLISH 2","k":"Sem 2A + 2B","v":"Bilik Seminar 2"}],"A|3|4":[{"c":"VK13-31-04","n":"AVIATION ENGLISH 1 (E01)","k":"Sem 3","v":"Classroom B787-D"}],"A|4|1":[{"c":"VK13-31-04","n":"AVIATION ENGLISH 1 (E01)","k":"Sem 3","v":"Classroom B787-D"}],"A|0|3":[{"c":"VK13-41-06","n":"AVIATION ENGLISH 2 (E02)","k":"Sem 4","v":"Classroom A380"}],"A|0|4":[{"c":"VK13-41-06","n":"AVIATION ENGLISH 2 (E02)","k":"Sem 4","v":"Classroom A380"}]},"sm":[]},"AZHARI":{"g":{"A|1|2":[{"c":"VK13-13-07","n":"METALLIC STRUCTURE REPAIR (P02)","k":"Sem 1","v":"Sheet Metal Workshop"}],"A|1|3":[{"c":"VK13-13-07","n":"METALLIC STRUCTURE REPAIR (P02)","k":"Sem 1","v":"Sheet Metal Workshop"}],"A|1|4":[{"c":"VK13-13-07","n":"METALLIC STRUCTURE REPAIR (P02)","k":"Sem 1","v":"Sheet Metal Workshop"}],"A|3|1":[{"c":"VK13-11-04","n":"DIGITAL TECHNIQUES / ELECTRONIC INSTRUMENT SYSTEMS (M05)","k":"Sem 1","v":"Avionic Lab"}],"B|1|2":[{"c":"VK13-13-07","n":"METALLIC STRUCTURE REPAIR (P02)","k":"Sem 1","v":"Sheet Metal Workshop"}],"B|1|3":[{"c":"VK13-13-07","n":"METALLIC STRUCTURE REPAIR (P02)","k":"Sem 1","v":"Sheet Metal Workshop"}],"B|1|4":[{"c":"VK13-13-07","n":"METALLIC STRUCTURE REPAIR (P02)","k":"Sem 1","v":"Sheet Metal Workshop"}],"B|3|1":[{"c":"VK13-11-04","n":"DIGITAL TECHNIQUES / ELECTRONIC INSTRUMENT SYSTEMS (M05)","k":"Sem 1","v":"Avionic Lab"}],"A|0|3":[{"c":"VK13-22-07","n":"AIRCRAFT STRUCTURES MAINTENANCE (P10)","k":"Sem 2A","v":"Sheet Metal Workshop"}],"B|0|3":[{"c":"VK13-22-07","n":"AIRCRAFT STRUCTURES MAINTENANCE (P10)","k":"Sem 2A","v":"Sheet Metal Workshop"}],"A|0|4":[{"c":"VK13-22-07","n":"AIRCRAFT STRUCTURES MAINTENANCE (P10)","k":"Sem 2A","v":"Sheet Metal Workshop"}],"B|0|4":[{"c":"VK13-22-07","n":"AIRCRAFT STRUCTURES MAINTENANCE (P10)","k":"Sem 2A","v":"Sheet Metal Workshop"}],"A|2|1":[{"c":"VK13-22-05","n":"AIRCRAFT INSPECTION (P07)","k":"Sem 2A","v":"Trainer Lab_ATR72"}],"B|2|1":[{"c":"VK13-22-05","n":"AIRCRAFT INSPECTION (P07)","k":"Sem 2A","v":"Trainer Lab_ATR72"}],"A|2|2":[{"c":"VK13-22-05","n":"AIRCRAFT INSPECTION (P07)","k":"Sem 2A","v":"Trainer Lab_ATR72"}],"B|2|2":[{"c":"VK13-22-05","n":"AIRCRAFT INSPECTION (P07)","k":"Sem 2A","v":"Trainer Lab_ATR72"}],"A|2|3":[{"c":"VK13-22-06","n":"AIRCRAFT COMPONENT REMOVAL AND INSTALLATION (P08)","k":"Sem 2A","v":"Trainer Lab_ATR72"}],"B|2|3":[{"c":"VK13-22-06","n":"AIRCRAFT COMPONENT REMOVAL AND INSTALLATION (P08)","k":"Sem 2A","v":"Trainer Lab_ATR72"}],"A|2|4":[{"c":"VK13-22-06","n":"AIRCRAFT COMPONENT REMOVAL AND INSTALLATION (P08)","k":"Sem 2A","v":"Trainer Lab_ATR72"}],"B|2|4":[{"c":"VK13-22-06","n":"AIRCRAFT COMPONENT REMOVAL AND INSTALLATION (P08)","k":"Sem 2A","v":"Trainer Lab_ATR72"}],"A|0|1":[{"c":"VK13-22-04","n":"AIRCRAFT ELECTRICAL MAINTENANCE (P06)","k":"Sem 2B","v":"Hangar 1"}],"B|0|1":[{"c":"VK13-22-04","n":"AIRCRAFT ELECTRICAL MAINTENANCE (P06)","k":"Sem 2B","v":"Hangar 1"}],"A|0|2":[{"c":"VK13-22-04","n":"AIRCRAFT ELECTRICAL MAINTENANCE (P06)","k":"Sem 2B","v":"Hangar 1"}],"B|0|2":[{"c":"VK13-22-04","n":"AIRCRAFT ELECTRICAL MAINTENANCE (P06)","k":"Sem 2B","v":"Hangar 1"}],"A|3|2":[{"c":"VK13-42-05","n":"AIRCRAFT SYSTEMS MAINTENANCE (P11)","k":"Sem 4","v":"Hangar 1"}],"A|3|3":[{"c":"VK13-42-05","n":"AIRCRAFT SYSTEMS MAINTENANCE (P11)","k":"Sem 4","v":"Hangar 1"}],"A|3|4":[{"c":"VK13-42-05","n":"AIRCRAFT SYSTEMS MAINTENANCE (P11)","k":"Sem 4","v":"Hangar 1"}],"A|4|4":[{"c":"VK13-42-05","n":"AIRCRAFT SYSTEMS MAINTENANCE (P11)","k":"Sem 4","v":"Hangar 1"}]},"sm":[]},"SUZABAIDI":{"g":{"A|0|1":[{"c":"VK13-12-05","n":"MATERIALS AND HARDWARE (M06)","k":"Sem 1","v":"Avionic Lab"}],"A|0|2":[{"c":"VK13-12-05","n":"MATERIALS AND HARDWARE (M06)","k":"Sem 1","v":"Avionic Lab"}],"B|0|1":[{"c":"VK13-12-05","n":"MATERIALS AND HARDWARE (M06)","k":"Sem 1","v":"Avionic Lab"}],"B|0|2":[{"c":"VK13-12-05","n":"MATERIALS AND HARDWARE (M06)","k":"Sem 1","v":"Avionic Lab"}],"A|4|1":[{"c":"VK13-21-02","n":"BASIC AERODYNAMICS (M08)","k":"Sem 2A","v":"CR 21"}],"B|4|1":[{"c":"VK13-21-02","n":"BASIC AERODYNAMICS (M08)","k":"Sem 2A","v":"CR 21"}],"A|3|2":[{"c":"VK13-42-05","n":"AIRCRAFT SYSTEMS MAINTENANCE (P11)","k":"Sem 4","v":"Hangar 1"}],"A|3|3":[{"c":"VK13-42-05","n":"AIRCRAFT SYSTEMS MAINTENANCE (P11)","k":"Sem 4","v":"Hangar 1"}],"A|3|4":[{"c":"VK13-42-05","n":"AIRCRAFT SYSTEMS MAINTENANCE (P11)","k":"Sem 4","v":"Hangar 1"}],"A|4|4":[{"c":"VK13-42-05","n":"AIRCRAFT SYSTEMS MAINTENANCE (P11)","k":"Sem 4","v":"Hangar 1"}],"A|1|3":[{"c":"VK13-22-05","n":"AIRCRAFT INSPECTION (P07)","k":"Sem 2B","v":"Trainer Lab_ATR72"}],"A|1|4":[{"c":"VK13-22-05","n":"AIRCRAFT INSPECTION (P07)","k":"Sem 2B","v":"Trainer Lab_ATR72"}],"B|1|3":[{"c":"VK13-22-05","n":"AIRCRAFT INSPECTION (P07)","k":"Sem 2B","v":"Trainer Lab_ATR72"}],"B|1|4":[{"c":"VK13-22-05","n":"AIRCRAFT INSPECTION (P07)","k":"Sem 2B","v":"Trainer Lab_ATR72"}],"A|2|3":[{"c":"VK13-22-07","n":"AIRCRAFT STRUCTURES MAINTENANCE (P10)","k":"Sem 2B","v":"Sheet Metal Workshop"}],"A|2|4":[{"c":"VK13-22-07","n":"AIRCRAFT STRUCTURES MAINTENANCE (P10)","k":"Sem 2B","v":"Sheet Metal Workshop"}],"B|2|3":[{"c":"VK13-22-07","n":"AIRCRAFT STRUCTURES MAINTENANCE (P10)","k":"Sem 2B","v":"Sheet Metal Workshop"}],"B|2|4":[{"c":"VK13-22-07","n":"AIRCRAFT STRUCTURES MAINTENANCE (P10)","k":"Sem 2B","v":"Sheet Metal Workshop"}],"A|3|1":[{"c":"VK13-21-08","n":"AIRCRAFT STORAGE AND HANDLING (P09)","k":"Sem 2B","v":"Trainer Lab_ATR72"}],"B|3|1":[{"c":"VK13-21-08","n":"AIRCRAFT STORAGE AND HANDLING (P09)","k":"Sem 2B","v":"Trainer Lab_ATR72"}]},"sm":[{"d":1,"f":8,"t":12,"c":"STSP03-24-01","n":"AEROSPACE SHEETMETAL STRUCTURE EXTRUSION"},{"d":2,"f":8,"t":11,"c":"STSP03-24-01","n":"AEROSPACE SHEETMETAL STRUCTURE EXTRUSION"}]},"CHIN":{"g":{"A|0|0":[{"c":"PI1031 / PM1041","n":"ISLAMIC STUDIES 1 / MORAL STUDIES 1","k":"Sem 1","v":"Avionic Lab"}],"B|0|0":[{"c":"PI1031 / PM1041","n":"ISLAMIC STUDIES 1 / MORAL STUDIES 1","k":"Sem 1","v":"Avionic Lab"}],"A|2|0":[{"c":"PI2031 / PM2041","n":"ISLAMIC STUDIES 2 / MORAL STUDIES 2","k":"Sem 2A + 2B","v":"CR 22 / CR 21"}],"B|2|0":[{"c":"PI2031 / PM2041","n":"ISLAMIC STUDIES 2 / MORAL STUDIES 2","k":"Sem 2A + 2B","v":"CR 22 / CR 21"}],"A|1|0":[{"c":"PI3031 / PM3041","n":"ISLAMIC STUDIES 3 / MORAL STUDIES 3","k":"Sem 3","v":"Classroom B787-D"}],"A|1|1":[{"c":"PI3031 / PM3041","n":"ISLAMIC STUDIES 3 / MORAL STUDIES 3","k":"Sem 3","v":"Classroom B787-D"}]},"sm":[]},"SHAHRILL":{"g":{"A|1|1":[{"c":"VK13-22-01","n":"MAINTENANCE PRACTICES (M07)","k":"Sem 2B","v":"CR 22"}],"A|1|2":[{"c":"VK13-22-01","n":"MAINTENANCE PRACTICES (M07)","k":"Sem 2B","v":"CR 22"}],"B|1|1":[{"c":"VK13-22-01","n":"MAINTENANCE PRACTICES (M07)","k":"Sem 2B","v":"CR 22"}],"B|1|2":[{"c":"VK13-22-01","n":"MAINTENANCE PRACTICES (M07)","k":"Sem 2B","v":"CR 22"}],"A|4|1":[{"c":"VK13-21-02","n":"BASIC AERODYNAMICS (M08)","k":"Sem 2B","v":"CR 22"}],"B|4|1":[{"c":"VK13-21-02","n":"BASIC AERODYNAMICS (M08)","k":"Sem 2B","v":"CR 22"}],"A|0|1":[{"c":"VK13-41-03","n":"PROPELLER (M17)","k":"Sem 4","v":"Classroom A380"}],"A|0|2":[{"c":"VK13-41-03","n":"PROPELLER (M17)","k":"Sem 4","v":"Classroom A380"}],"A|2|1":[{"c":"VK13-42-04","n":"ENGINE MAINTENANCE (P05)","k":"Sem 4","v":"Hangar 1"}],"A|2|2":[{"c":"VK13-42-04","n":"ENGINE MAINTENANCE (P05)","k":"Sem 4","v":"Hangar 1"}],"A|2|3":[{"c":"VK13-42-04","n":"ENGINE MAINTENANCE (P05)","k":"Sem 4","v":"Hangar 1"}],"A|2|4":[{"c":"VK13-42-04","n":"ENGINE MAINTENANCE (P05)","k":"Sem 4","v":"Hangar 1"}],"A|0|3":[{"c":"VK13-22-06","n":"AIRCRAFT COMPONENT REMOVAL AND INSTALLATION (P08)","k":"Sem 2B","v":"Trainer Lab_ATR72"}],"A|0|4":[{"c":"VK13-22-06","n":"AIRCRAFT COMPONENT REMOVAL AND INSTALLATION (P08)","k":"Sem 2B","v":"Trainer Lab_ATR72"}],"B|0|3":[{"c":"VK13-22-06","n":"AIRCRAFT COMPONENT REMOVAL AND INSTALLATION (P08)","k":"Sem 2B","v":"Trainer Lab_ATR72"}],"B|0|4":[{"c":"VK13-22-06","n":"AIRCRAFT COMPONENT REMOVAL AND INSTALLATION (P08)","k":"Sem 2B","v":"Trainer Lab_ATR72"}],"A|3|1":[{"c":"VK13-21-08","n":"AIRCRAFT STORAGE AND HANDLING (P09)","k":"Sem 2A","v":"Trainer Lab_ATR72"}],"B|3|1":[{"c":"VK13-21-08","n":"AIRCRAFT STORAGE AND HANDLING (P09)","k":"Sem 2A","v":"Trainer Lab_ATR72"}]},"sm":[]},"SYAFIQ":{"g":{"A|3|3":[{"c":"VK13-12-06","n":"GENERAL FITTINGS (P01)","k":"Sem 1","v":"Sheet Metal Workshop"}],"A|3|4":[{"c":"VK13-12-06","n":"GENERAL FITTINGS (P01)","k":"Sem 1","v":"Sheet Metal Workshop"}],"B|3|3":[{"c":"VK13-12-06","n":"GENERAL FITTINGS (P01)","k":"Sem 1","v":"Sheet Metal Workshop"}],"B|3|4":[{"c":"VK13-12-06","n":"GENERAL FITTINGS (P01)","k":"Sem 1","v":"Sheet Metal Workshop"}],"A|0|3":[{"c":"VK13-22-07","n":"AIRCRAFT STRUCTURES MAINTENANCE (P10)","k":"Sem 2A","v":"Sheet Metal Workshop"}],"B|0|3":[{"c":"VK13-22-07","n":"AIRCRAFT STRUCTURES MAINTENANCE (P10)","k":"Sem 2A","v":"Sheet Metal Workshop"}],"A|0|4":[{"c":"VK13-22-07","n":"AIRCRAFT STRUCTURES MAINTENANCE (P10)","k":"Sem 2A","v":"Sheet Metal Workshop"}],"B|0|4":[{"c":"VK13-22-07","n":"AIRCRAFT STRUCTURES MAINTENANCE (P10)","k":"Sem 2A","v":"Sheet Metal Workshop"}],"A|2|1":[{"c":"VK13-22-05","n":"AIRCRAFT INSPECTION (P07)","k":"Sem 2A","v":"Trainer Lab_ATR72"}],"B|2|1":[{"c":"VK13-22-05","n":"AIRCRAFT INSPECTION (P07)","k":"Sem 2A","v":"Trainer Lab_ATR72"}],"A|2|2":[{"c":"VK13-22-05","n":"AIRCRAFT INSPECTION (P07)","k":"Sem 2A","v":"Trainer Lab_ATR72"}],"B|2|2":[{"c":"VK13-22-05","n":"AIRCRAFT INSPECTION (P07)","k":"Sem 2A","v":"Trainer Lab_ATR72"}],"A|2|3":[{"c":"VK13-22-06","n":"AIRCRAFT COMPONENT REMOVAL AND INSTALLATION (P08)","k":"Sem 2A","v":"Trainer Lab_ATR72"}],"B|2|3":[{"c":"VK13-22-06","n":"AIRCRAFT COMPONENT REMOVAL AND INSTALLATION (P08)","k":"Sem 2A","v":"Trainer Lab_ATR72"}],"A|2|4":[{"c":"VK13-22-06","n":"AIRCRAFT COMPONENT REMOVAL AND INSTALLATION (P08)","k":"Sem 2A","v":"Trainer Lab_ATR72"}],"B|2|4":[{"c":"VK13-22-06","n":"AIRCRAFT COMPONENT REMOVAL AND INSTALLATION (P08)","k":"Sem 2A","v":"Trainer Lab_ATR72"}],"A|3|1":[{"c":"VK13-21-08","n":"AIRCRAFT STORAGE AND HANDLING (P09)","k":"Sem 2A","v":"Trainer Lab_ATR72"}],"B|3|1":[{"c":"VK13-21-08","n":"AIRCRAFT STORAGE AND HANDLING (P09)","k":"Sem 2A","v":"Trainer Lab_ATR72"}]},"sm":[]},"NURAFIQAH":{"g":{"A|3|2":[{"c":"VK13-11-02","n":"PHYSICS (M02)","k":"Sem 1","v":"Avionic Lab"}],"B|3|2":[{"c":"VK13-11-02","n":"PHYSICS (M02)","k":"Sem 1","v":"Avionic Lab"}],"A|3|0":[{"c":"MT2121","n":"MATHEMATICS 2","k":"Sem 2A","v":"CR 21"}],"B|3|0":[{"c":"MT2121","n":"MATHEMATICS 2","k":"Sem 2A","v":"CR 21"}],"A|0|0":[{"c":"PH2081","n":"PHYSICS 2","k":"Sem 2B","v":"CR 22"}],"B|0|0":[{"c":"PH2081","n":"PHYSICS 2","k":"Sem 2B","v":"CR 22"}],"A|1|3":[{"c":"VK13-22-04","n":"AIRCRAFT ELECTRICAL MAINTENANCE (P06)","k":"Sem 2A","v":"Hangar 1"}],"A|1|4":[{"c":"VK13-22-04","n":"AIRCRAFT ELECTRICAL MAINTENANCE (P06)","k":"Sem 2A","v":"Hangar 1"}],"B|1|3":[{"c":"VK13-22-04","n":"AIRCRAFT ELECTRICAL MAINTENANCE (P06)","k":"Sem 2A","v":"Hangar 1"}],"B|1|4":[{"c":"VK13-22-04","n":"AIRCRAFT ELECTRICAL MAINTENANCE (P06)","k":"Sem 2A","v":"Hangar 1"}],"A|0|1":[{"c":"VK13-22-04","n":"AIRCRAFT ELECTRICAL MAINTENANCE (P06)","k":"Sem 2B","v":"Hangar 1"}],"A|0|2":[{"c":"VK13-22-04","n":"AIRCRAFT ELECTRICAL MAINTENANCE (P06)","k":"Sem 2B","v":"Hangar 1"}],"B|0|1":[{"c":"VK13-22-04","n":"AIRCRAFT ELECTRICAL MAINTENANCE (P06)","k":"Sem 2B","v":"Hangar 1"}],"B|0|2":[{"c":"VK13-22-04","n":"AIRCRAFT ELECTRICAL MAINTENANCE (P06)","k":"Sem 2B","v":"Hangar 1"}]},"sm":[]},"PENYELARAS":{"g":{"A|3|4":[{"c":"KK2071","n":"CO-CURRICULUM 2 / ASSESSMENT","k":"Sem 2A + 2B","v":"DKU2 / Bilik Assessment"}],"B|3|4":[{"c":"KK2071","n":"CO-CURRICULUM 2 / ASSESSMENT","k":"Sem 2A + 2B","v":"DKU2 / Bilik Assessment"}]},"sm":[]},"RUSLI":{"g":{"A|1|1":[{"c":"VK13-22-03","n":"AVIATION LEGISLATION (M10)","k":"Sem 2A","v":"CR 21"}],"A|1|2":[{"c":"VK13-22-03","n":"AVIATION LEGISLATION (M10)","k":"Sem 2A","v":"CR 21"}],"B|1|1":[{"c":"VK13-22-03","n":"AVIATION LEGISLATION (M10)","k":"Sem 2A","v":"CR 21"}],"B|1|2":[{"c":"VK13-22-03","n":"AVIATION LEGISLATION (M10)","k":"Sem 2A","v":"CR 21"}],"A|0|2":[{"c":"VK13-32-02","n":"PISTON AEROPLANE AERODYNAMICS, STRUCTURES AND SYSTEMS (M11B)","k":"Sem 3","v":"Classroom B787-D"}],"A|0|3":[{"c":"VK13-32-02","n":"PISTON AEROPLANE AERODYNAMICS, STRUCTURES AND SYSTEMS (M11B)","k":"Sem 3","v":"Classroom B787-D"}],"A|0|4":[{"c":"VK13-32-02","n":"PISTON AEROPLANE AERODYNAMICS, STRUCTURES AND SYSTEMS (M11B)","k":"Sem 3","v":"Classroom B787-D"}],"A|4|4":[{"c":"VK13-32-02","n":"PISTON AEROPLANE AERODYNAMICS, STRUCTURES AND SYSTEMS (M11B)","k":"Sem 3","v":"Classroom B787-D"}],"A|2|1":[{"c":"VK13-42-04","n":"ENGINE MAINTENANCE (P05)","k":"Sem 4","v":"Hangar 1"}],"A|2|2":[{"c":"VK13-42-04","n":"ENGINE MAINTENANCE (P05)","k":"Sem 4","v":"Hangar 1"}],"A|2|3":[{"c":"VK13-42-04","n":"ENGINE MAINTENANCE (P05)","k":"Sem 4","v":"Hangar 1"}],"A|2|4":[{"c":"VK13-42-04","n":"ENGINE MAINTENANCE (P05)","k":"Sem 4","v":"Hangar 1"}],"A|1|3":[{"c":"VK13-22-05","n":"AIRCRAFT INSPECTION (P07)","k":"Sem 2B","v":"Trainer Lab_ATR72"}],"A|1|4":[{"c":"VK13-22-05","n":"AIRCRAFT INSPECTION (P07)","k":"Sem 2B","v":"Trainer Lab_ATR72"}],"B|1|3":[{"c":"VK13-22-05","n":"AIRCRAFT INSPECTION (P07)","k":"Sem 2B","v":"Trainer Lab_ATR72"}],"B|1|4":[{"c":"VK13-22-05","n":"AIRCRAFT INSPECTION (P07)","k":"Sem 2B","v":"Trainer Lab_ATR72"}],"A|3|1":[{"c":"VK13-21-08","n":"AIRCRAFT STORAGE AND HANDLING (P09)","k":"Sem 2B","v":"Trainer Lab_ATR72"}],"B|3|1":[{"c":"VK13-21-08","n":"AIRCRAFT STORAGE AND HANDLING (P09)","k":"Sem 2B","v":"Trainer Lab_ATR72"}]},"sm":[]},"AKMAL":{"g":{"A|2|1":[{"c":"VK13-32-03","n":"HELICOPTER AERODYNAMICS, STRUCTURES AND SYSTEMS (M12)","k":"Sem 3","v":"Classroom B787-D"}],"A|2|2":[{"c":"VK13-32-03","n":"HELICOPTER AERODYNAMICS, STRUCTURES AND SYSTEMS (M12)","k":"Sem 3","v":"Classroom B787-D"}],"A|2|3":[{"c":"VK13-32-03","n":"HELICOPTER AERODYNAMICS, STRUCTURES AND SYSTEMS (M12)","k":"Sem 3","v":"Classroom B787-D"}],"A|2|4":[{"c":"VK13-32-03","n":"HELICOPTER AERODYNAMICS, STRUCTURES AND SYSTEMS (M12)","k":"Sem 3","v":"Classroom B787-D"}],"A|1|1":[{"c":"VK13-42-02","n":"GAS TURBINE ENGINE (M15)","k":"Sem 4","v":"Classroom A380"}],"A|1|2":[{"c":"VK13-42-02","n":"GAS TURBINE ENGINE (M15)","k":"Sem 4","v":"Classroom A380"}],"A|1|3":[{"c":"VK13-42-02","n":"GAS TURBINE ENGINE (M15)","k":"Sem 4","v":"Classroom A380"}],"A|1|4":[{"c":"VK13-42-02","n":"GAS TURBINE ENGINE (M15)","k":"Sem 4","v":"Classroom A380"}],"A|0|3":[{"c":"VK13-22-06","n":"AIRCRAFT COMPONENT REMOVAL AND INSTALLATION (P08)","k":"Sem 2B","v":"Trainer Lab_ATR72"}],"A|0|4":[{"c":"VK13-22-06","n":"AIRCRAFT COMPONENT REMOVAL AND INSTALLATION (P08)","k":"Sem 2B","v":"Trainer Lab_ATR72"}],"B|0|3":[{"c":"VK13-22-06","n":"AIRCRAFT COMPONENT REMOVAL AND INSTALLATION (P08)","k":"Sem 2B","v":"Trainer Lab_ATR72"}],"B|0|4":[{"c":"VK13-22-06","n":"AIRCRAFT COMPONENT REMOVAL AND INSTALLATION (P08)","k":"Sem 2B","v":"Trainer Lab_ATR72"}]},"sm":[]},"ZETI":{"g":{"A|4|1":[{"c":"VK13-11-01","n":"MATHEMATICS (M01)","k":"Sem 1","v":"Avionic Lab"}],"B|4|1":[{"c":"VK13-11-01","n":"MATHEMATICS (M01)","k":"Sem 1","v":"Avionic Lab"}],"A|2|2":[{"c":"Z-009-1","n":"CORE ABILITIES L1","k":"Sem 1","v":"Bilik Seminar 1"}],"A|2|3":[{"c":"Z-009-1","n":"CORE ABILITIES L1","k":"Sem 1","v":"Bilik Seminar 1"}],"A|2|4":[{"c":"Z-009-1","n":"CORE ABILITIES L1","k":"Sem 1","v":"Bilik Seminar 1"}],"A|1|0":[{"c":"Z-009-2","n":"CORE ABILITIES L2","k":"Sem 1","v":"Bilik Seminar 1"}],"A|1|1":[{"c":"Z-009-2","n":"CORE ABILITIES L2","k":"Sem 1","v":"Bilik Seminar 1"}],"A|2|1":[{"c":"Z-009-2","n":"CORE ABILITIES L2","k":"Sem 1","v":"Bilik Seminar 1"}]},"sm":[]},"PENYELIA PTA":{"g":{"A|0|0":[{"c":"PTA 4011","n":"FINAL YEAR PROJECT 1","k":"Sem 4","v":"Classroom A380"}],"A|3|0":[{"c":"PTA 4011","n":"FINAL YEAR PROJECT 1","k":"Sem 4","v":"Classroom A380"}]},"sm":[]},"SHAIK":{"g":{"A|2|0":[{"c":"ES3111","n":"ENGINEERING SCIENCE","k":"Sem 3","v":"Classroom B787-D"}],"A|3|0":[{"c":"ES3111","n":"ENGINEERING SCIENCE","k":"Sem 3","v":"Classroom B787-D"}]},"sm":[]},"ASYRAFF":{"g":{"A|0|0":[{"c":"PI1031 / PM1041","n":"ISLAMIC STUDIES 1 / MORAL STUDIES 1","k":"Sem 1","v":"Avionic Lab"}],"B|0|0":[{"c":"PI1031 / PM1041","n":"ISLAMIC STUDIES 1 / MORAL STUDIES 1","k":"Sem 1","v":"Avionic Lab"}],"A|2|0":[{"c":"PI2031 / PM2041","n":"ISLAMIC STUDIES 2 / MORAL STUDIES 2","k":"Sem 2A + 2B","v":"CR 22 / CR 21"}],"B|2|0":[{"c":"PI2031 / PM2041","n":"ISLAMIC STUDIES 2 / MORAL STUDIES 2","k":"Sem 2A + 2B","v":"CR 22 / CR 21"}],"A|1|0":[{"c":"PI3031 / PM3041","n":"ISLAMIC STUDIES 3 / MORAL STUDIES 3","k":"Sem 3","v":"Classroom B787-D"}],"A|1|1":[{"c":"PI3031 / PM3041","n":"ISLAMIC STUDIES 3 / MORAL STUDIES 3","k":"Sem 3","v":"Classroom B787-D"}]},"sm":[]},"ROZILAWATI":{"g":{},"sm":[{"d":3,"f":8,"t":13,"c":"STSP03-23-03","n":"AEROSPACE SHEET METAL BONDING WORKS"}]},"AZIROH":{"g":{"A|3|0":[{"c":"MT2121","n":"MATHEMATICS 2","k":"Sem 2B","v":"CR 22"}],"B|3|0":[{"c":"MT2121","n":"MATHEMATICS 2","k":"Sem 2B","v":"CR 22"}],"A|0|0":[{"c":"MT3121","n":"MATHEMATICS 3","k":"Sem 3","v":"Classroom B787-D"}],"A|0|1":[{"c":"MT3121","n":"MATHEMATICS 3","k":"Sem 3","v":"Classroom B787-D"}]},"sm":[{"d":4,"f":9,"t":11,"c":"GFM031","n":"FUNDAMENTAL MATHEMATICS"}]},"RAIMI":{"g":{"A|1|2":[{"c":"VK13-33-01","n":"TURBINE AEROPLANE AERODYNAMICS, STRUCTURES AND SYSTEMS (M11A)","k":"Sem 3","v":"Classroom B787-D"}],"A|1|3":[{"c":"VK13-33-01","n":"TURBINE AEROPLANE AERODYNAMICS, STRUCTURES AND SYSTEMS (M11A)","k":"Sem 3","v":"Classroom B787-D"}],"A|1|4":[{"c":"VK13-33-01","n":"TURBINE AEROPLANE AERODYNAMICS, STRUCTURES AND SYSTEMS (M11A)","k":"Sem 3","v":"Classroom B787-D"}],"A|3|1":[{"c":"VK13-33-01","n":"TURBINE AEROPLANE AERODYNAMICS, STRUCTURES AND SYSTEMS (M11A)","k":"Sem 3","v":"Classroom B787-D"}],"A|3|2":[{"c":"VK13-33-01","n":"TURBINE AEROPLANE AERODYNAMICS, STRUCTURES AND SYSTEMS (M11A)","k":"Sem 3","v":"Classroom B787-D"}],"A|3|3":[{"c":"VK13-33-01","n":"TURBINE AEROPLANE AERODYNAMICS, STRUCTURES AND SYSTEMS (M11A)","k":"Sem 3","v":"Classroom B787-D"}]},"sm":[{"d":0,"f":8,"t":16,"c":"STSP03-24-04","n":"AEROSPACE SHEET METAL STRUCTURE WORKS"},{"d":2,"f":11,"t":17,"c":"STSP03-23-02","n":"AEROSPACE SHEET METAL PARTS REPLACEMENT"}]}}};
-const TT_DAYS = ["ISNIN","SELASA","RABU","KHAMIS","JUMAAT"];
-const TT_SLOTS = ["8.00 – 9.30","10.00 – 11.30","11.30 – 1.00","2.00 – 3.30","3.30 – 5.00"];
-let TT_PH = "A";
-function ttClass(e){ if(e.c.startsWith("Z-009")) return "s-C"; if(e.c.startsWith("KK")) return "s-K"; if(/\(P\d+\)|P0\d|P1\d/.test(e.n)) return "s-A"; if(e.c.startsWith("VK13")) return "s-T"; return "s-U"; }
-function hh(h){ return (h>12?h-12:h)+".00"; }
-function drawTT(){
-  const box=$("ttBox"), note=$("ttNote"); box.replaceChildren();
-  if(!STATE.peng){ note.textContent="Pilih pengajar untuk melihat jadual waktunya (Sesi 1/2027)."; return; }
-  if(STATE.sesi!==TT.sesi){ note.textContent="Jadual waktu hanya tersedia untuk Sesi 1/2027. Pilih Sesi 1/2027 di atas."; return; }
-  const d=TT.staff[STATE.peng];
-  const r=current().find(q=>q.Pengajar===STATE.peng);
-  note.textContent=(r?r.Nama:STATE.peng)+" · Sesi 1/2027 · W1–W9: 18/01 – 26/03 · W10–W18: 29/03 – 28/05 (cuti pertengahan 08–12/03)";
-  if(!d){ box.append(el("p",{class:"note"},"Tiada kelas dalam jadual Sesi 1/2027 untuk pengajar ini.")); return; }
-  const seg=el("div",{class:"seg"});
-  [["A","Minggu 1 – 9"],["B","Minggu 10 – 18"]].forEach(([k,t])=>{ const b=el("button",{class:TT_PH===k?"on":""},t); b.onclick=()=>{TT_PH=k;drawTT();}; seg.append(b); });
-  box.append(seg);
-  const tb=el("table",{class:"tt"}), hr=el("tr"); hr.append(el("th",{style:"width:70px"},"HARI"));
-  TT_SLOTS.forEach(s=>hr.append(el("th",{},s))); const th=el("thead"); th.append(hr); tb.append(th);
-  const body=el("tbody"); let n=0;
-  TT_DAYS.forEach((day,di)=>{
-    const tr=el("tr"); tr.append(el("td",{class:"day"},day));
-    for(let si=0;si<5;si++){
-      if(di===4 && (si===2||si===3)){ if(si===2){ const td=el("td",{class:"off",colspan:"2"},"Rehat / Solat Jumaat"); tr.append(td);} continue; }
-      const td=el("td"); const lst=d.g[TT_PH+"|"+di+"|"+si]||[];
-      lst.forEach(e=>{ n++; const c=el("div",{class:"slot "+ttClass(e)}); c.append(el("b",{},e.c), el("span",{},e.n), el("span",{},e.k+" · "+e.v)); td.append(c); });
-      if(di===4 && si===0 && !lst.length){ td.className="off"; td.textContent="Program Qalbun Salim"; }
-      tr.append(td);
+  const box=$('list');box.replaceChildren();
+  for(const p of fleet){
+    const ds=list.filter(d=>d.plane===p); if(!ds.length)continue;
+    box.append(el('h3',{textContent:p}));
+    for(const d of ds){
+      const a=el('a',{className:'doc',href:'https://drive.google.com/file/d/'+d.id+'/view'},d.title,el('small',{textContent:d.kind}));
+      a.dataset.id=d.id;
+      a.onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();show(d);$('reader').classList.add('open')};
+      box.append(a);
     }
-    body.append(tr);
-  });
-  tb.append(body); const wrap=el("div",{class:"tablewrap"}); wrap.append(tb); box.append(wrap);
-  const cnt=k=>Object.keys(d.g).filter(x=>x.startsWith(k+"|")).reduce((a,x)=>a+d.g[x].length,0);
-  box.append(el("p",{class:"note",style:"margin-top:8px"},"Kelas AMT: "+cnt("A")+" slot/minggu (W1–W9), "+cnt("B")+" slot/minggu (W10–W18) · 1 slot = 1.5 jam."));
-  if(d.sm.length){
-    box.append(el("p",{style:"margin:10px 0 0;font-weight:600;font-size:13px"},"Kursus STSP03 Sheet Metal (SM Workshop, Minggu 2 – 19):"));
-    const ul=el("ul",{class:"smlist"});
-    d.sm.forEach(x=>ul.append(el("li",{},TT_DAYS[x.d]+" "+hh(x.f)+" – "+hh(x.t)+" · "+x.c+" "+x.n)));
-    box.append(ul);
+  }
+  if(list.length<all.length){
+    const b=el('button',{type:'button',className:'btn',textContent:'Show all aircraft'});
+    b.onclick=()=>{pick='';try{sessionStorage.setItem('plane','')}catch{}const cur=docs.find(d=>d.id===open);read(n,cur)};
+    box.append(el('p',{textContent:'Showing '+pick+' only.',style:'margin-top:16px'}),b);
+  }
+  box.scrollTop=0;
+  const wide=matchMedia('(min-width:861px)').matches;
+  $('reader').classList.toggle('open',!!first&&!wide);
+  show(first||(wide?list[0]:null));
+}
+
+let y=0;
+function route(){
+  const h=location.hash.slice(1),d=h.startsWith('doc-')&&docs.find(x=>x.id===h.slice(4)),n=h.startsWith('ata-')&&h.slice(4);
+  const reading=!!(d||(n&&chapters.includes(n)));
+  if(reading&&!$('home').hidden)y=scrollY;
+  $('home').hidden=reading;$('reader').hidden=!reading;
+  if(reading){read(d?d.ch[0]:n,d||null);$('rtitle').focus({preventScroll:true});scrollTo(0,0)}
+  else{show(null);document.title='AMT ADTECSA Library';home();scrollTo(0,y)}
+}
+$('back2').onclick=()=>{$('reader').classList.remove('open');show(null)};
+$('find').oninput=home;
+addEventListener('hashchange',route);
+route();
+
+// Background: circuit traces carrying electric pulses
+const cv=$('pulse'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)');
+let W,H,base,wires=[];
+function lay(){
+  const r=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;
+  let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  wires=[];const rows=Math.max(7,Math.round(H/95));
+  for(let i=0;i<rows;i++){
+    let x=-40,yy=(i+.5)*H/rows;const p=[[x,yy]];
+    while(x<W+40){
+      x+=70+rnd()*190;p.push([x,yy]);
+      const k=rnd();
+      if(k<.3){for(const [dx,dy] of [[10,-14],[9,40],[11,-62],[10,50],[9,-14]]){x+=dx;yy+=dy;p.push([x,yy])}}
+      else if(k<.75){const s=(rnd()<.5?-1:1)*(16+rnd()*34);x+=Math.abs(s);yy+=s;p.push([x,yy])}
+    }
+    const len=[0];for(let j=1;j<p.length;j++)len.push(len[j-1]+Math.hypot(p[j][0]-p[j-1][0],p[j][1]-p[j-1][1]));
+    wires.push({p,len,all:len.at(-1),v:120+rnd()*170,o:rnd()*4000,tail:130+rnd()*130});
+  }
+  base=document.createElement('canvas');base.width=cv.width;base.height=cv.height;
+  const b=base.getContext('2d');b.scale(r,r);b.lineWidth=1.2;b.lineJoin='round';
+  for(const w of wires){
+    b.strokeStyle='#ff6b142b';b.beginPath();w.p.forEach((q,j)=>j?b.lineTo(...q):b.moveTo(...q));b.stroke();
+    b.fillStyle='#ff6b1466';w.p.forEach((q,j)=>{if(j%4===1){b.beginPath();b.arc(q[0],q[1],2.6,0,7);b.fill()}});
+  }
+  cx.setTransform(r,0,0,r,0,0);
+}
+const at=(w,s)=>{let j=1;while(j<w.len.length-1&&w.len[j]<s)j++;const a=w.p[j-1],b=w.p[j],f=(s-w.len[j-1])/(w.len[j]-w.len[j-1]);return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f]};
+function draw(t){
+  cx.clearRect(0,0,W,H);cx.drawImage(base,0,0,W,H);
+  cx.lineCap='butt';cx.lineJoin='round';
+  for(const w of wires){
+    const head=(t/1000*w.v+w.o)%(w.all+w.tail+500);
+    for(let k=0;k<12;k++){
+      const s1=head-k*w.tail/12,s0=s1-w.tail/12;if(s0<0||s1>w.all)continue;
+      const a=at(w,s0),b=at(w,s1),f=1-k/12;
+      cx.beginPath();cx.moveTo(...a);cx.lineTo(...b);
+      cx.strokeStyle='rgba(255,107,20,'+f*.22+')';cx.lineWidth=9;cx.stroke();
+      cx.strokeStyle=k<2?'rgba(255,214,180,'+f+')':'rgba(255,107,20,'+f*.9+')';cx.lineWidth=2.2;cx.stroke();
+    }
   }
 }
-
-function drawPie() {
-  const box = $("cPie"); box.replaceChildren();
-  const sel = current().find((q) => q.Pengajar === STATE.peng);
-  const rows = sel ? [sel] : shown();
-  $("pieTitle").textContent = sel ? "Pecahan beban – " + sel.Pengajar : "Pecahan beban – " + (STATE.kump === "Semua" ? "semua pengajar" : "kumpulan " + STATE.kump);
-  const vals = CATS.map(([k]) => rows.reduce((a, r) => a + (r[k] || 0), 0));
-  const tot = vals.reduce((a, b) => a + b, 0);
-  $("pieNote").textContent = sel ? `${sel.Nama} · ${f1(tot)} jam / semester · ${f1(tot / MINGGU)} jam / minggu · ${sel.Kumpulan}`
-                                 : `${rows.length} pengajar · jumlah ${f0(tot)} jam / semester. Pilih pengajar untuk pecahan individu.`;
-  if (!tot) { box.append(el("p", { class: "note" }, "Tiada data.")); return; }
-  const R = 100, r0 = 58, cx = 110, cy = 110;
-  const svg = svgEl("svg", { viewBox: "0 0 220 220", role: "img", "aria-label": "Carta donut pecahan beban" });
-  let a0 = -Math.PI / 2; const tip = el("div", { class: "tip" }); tip.hidden = true;
-  vals.forEach((v, i) => {
-    if (!v) return;
-    const a1 = a0 + (v / tot) * Math.PI * 2, large = a1 - a0 > Math.PI ? 1 : 0;
-    const p = (a, rr) => [cx + rr * Math.cos(a), cy + rr * Math.sin(a)];
-    const [x0, y0] = p(a0, R), [x1, y1] = p(a1, R), [x2, y2] = p(a1, r0), [x3, y3] = p(a0, r0);
-    const d = v === tot ? `M${cx},${cy - R}A${R},${R} 0 1,1 ${cx - 0.01},${cy - R}L${cx - 0.01},${cy - r0}A${r0},${r0} 0 1,0 ${cx},${cy - r0}Z`
-                        : `M${x0},${y0}A${R},${R} 0 ${large},1 ${x1},${y1}L${x2},${y2}A${r0},${r0} 0 ${large},0 ${x3},${y3}Z`;
-    const path = svgEl("path", { d, fill: COLORS[i], stroke: "var(--panel)", "stroke-width": 1.5 });
-    path.onmousemove = (ev) => tipShow(box, tip, ev, [el("b", {}, CATS[i][1]), el("div", {}, f1(v) + " jam · " + f1(v / tot * 100) + "%")]);
-    path.onmouseleave = () => (tip.hidden = true);
-    svg.append(path); a0 = a1;
-  });
-  const t1 = svgEl("text", { x: cx, y: cy - 2, "text-anchor": "middle", "font-size": 22, "font-weight": 700, fill: "var(--fg)" }); t1.textContent = f0(tot);
-  const t2 = svgEl("text", { x: cx, y: cy + 16, "text-anchor": "middle", "font-size": 11, fill: "var(--muted)" }); t2.textContent = "jam / semester";
-  svg.append(t1, t2);
-  const ul = el("ul");
-  CATS.forEach(([k, n], i) => { if (!vals[i]) return; const li = el("li"); li.append(el("span", { class: "sw", style: "background:" + COLORS[i] }), el("span", {}, n), el("b", {}, f1(vals[i])), el("em", {}, f0(vals[i] / tot * 100) + "%")); ul.append(li); });
-  box.style.position = "relative"; box.append(svg, ul, tip);
+let last=0;
+function tick(t){
+  if(!still.matches&&!$('home').hidden&&t-last>30){last=t;draw(t)}
+  requestAnimationFrame(tick);
 }
-function drawLoadList() {
-  const box = $("loadList"); box.replaceChildren();
-  const cur = current(); if (!cur.length) return;
-  const mx = Math.max(JAM_SEDIA, ...cur.map((r) => r.Jumlah));
-  ["Teras", "Sokongan"].forEach((g) => {
-    const rows = cur.filter((r) => r.Kumpulan === g).sort((a, b) => b.Jumlah - a.Jumlah);
-    if (!rows.length) return;
-    const avg = rows.reduce((a, r) => a + r.Jumlah, 0) / rows.length;
-    box.append(el("div", { class: "grp" }, g + " · " + rows.length + " pengajar · purata " + f1(avg) + " jam"));
-    rows.forEach((r) => {
-      const row = el("div", { class: "lrow" + (r.Pengajar === STATE.peng ? " sel" : "") }), bar = el("div", { class: "bar" });
-      bar.append(el("i", { style: `width:${100 * r.Jumlah / mx}%;background:${g === "Teras" ? "var(--c1)" : "var(--c5)"}` }));
-      const st = el("span", { class: "pill " + r.Status, style: "justify-self:start" }, r.Status);
-      row.append(el("span", {}, r.Pengajar), bar, el("b", {}, f1(r.Jumlah)), st);
-      row.title = `${r.Nama}: ${f1(r.Jumlah)} jam/sem · ${f1(r.Jam_Minggu)} jam/minggu · baki ${f1(r.Baki)}`;
-      row.onclick = () => pick(r.Pengajar); box.append(row);
-    });
-  });
+lay();draw(3000);requestAnimationFrame(tick);
+let rs;addEventListener('resize',()=>{clearTimeout(rs);rs=setTimeout(()=>{lay();draw(performance.now())},120)});
 }
-
-$("fSesi").onchange = (e) => { STATE.sesi = e.target.value; render(); };
-$("fKump").onchange = (e) => { STATE.kump = e.target.value; render(); };
-$("fPeng").onchange = (e) => { STATE.peng = e.target.value; render(); };
-$("btnReload").onclick = load;
-let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => ROWS.length && render(), 150); });
-load();
-if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) { const sv = document.getElementById("skySvg"); sv && sv.pauseAnimations && sv.pauseAnimations(); }
 </script>
 </body>
 </html>
