@@ -419,13 +419,19 @@ footer p{margin:0 0 8px;max-width:80ch}footer strong{color:var(--ink)}
 </script>
 
 <script>
+// AUTO-UPDATE: paste the web app link from Google Apps Script between the quotes.
+// With a link here, new PDFs in the Drive folders appear by themselves, usually within an hour.
+const LIVE_LIST = 'https://script.google.com/macros/s/AKfycbz5winNwqMLiTYOHvyhpnI8xQ-BJYjI2HfDd5BDXtXNCDmUcU3PXRt0hq7DsRPDPGov/exec';
+</script>
+
+<script>
 {
 const $=id=>document.getElementById(id);
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 
 // Chapter: [name, extra search words]
 const GROUPS=[
- ['Aircraft general',{'00':['General','introduction front matter'],'05':['Time limits and maintenance checks','inspection leak'],'06':['Dimensions and areas','station zone'],'07':['Lifting and shoring','jacking jack hoist'],'08':['Leveling and weighing','weight balance'],'09':['Towing and taxiing','tow bar'],'10':['Parking and mooring','tie down storage'],'11':['Placards and markings','label decal'],'12':['Servicing','refuel oil nitrogen oxygen water lubrication'],'18':['Vibration analysis','helicopter track balance'],'20':['Standard practices','wiring torque swpm bonding connector crimp']}],
+ ['Aircraft general',{'00':['General','introduction front matter'],'05':['Time limits and maintenance checks','inspection leak'],'06':['Dimensions and areas','station zone'],'07':['Lifting and shoring','jacking jack hoist'],'08':['Leveling and weighing','weight balance'],'09':['Towing and taxiing','tow bar'],'10':['Parking and mooring','tie down storage'],'11':['Placards and markings','label decal'],'12':['Servicing','refuel oil nitrogen oxygen water lubrication'],'18':['Vibration analysis','helicopter track balance'],'20':['Standard practices','wiring torque swpm bonding connector crimp'],'91':['Charts','diagrams']}],
  ['Airframe systems',{'21':['Air conditioning','pressurization cabin pack cooling'],'22':['Auto flight','autopilot yaw damper'],'23':['Communications','radio vhf hf intercom static'],'24':['Electrical power','battery generator alternator inverter bus'],'25':['Equipment and furnishings','seat galley emergency life raft'],'26':['Fire protection','extinguisher smoke detector'],'27':['Flight controls','aileron elevator rudder flap trim spoiler'],'28':['Fuel','tank pump'],'29':['Hydraulic power','pump reservoir accumulator'],'30':['Ice and rain protection','anti-ice deice wiper pitot heat boot'],'31':['Indicating and recording systems','instrument fdr clock warning'],'32':['Landing gear','wheel tyre tire brake strut steering shock'],'33':['Lights','lamp strobe beacon'],'34':['Navigation','ils vor adf gps radar pitot static altimeter compass'],'35':['Oxygen','mask cylinder'],'36':['Pneumatic','bleed air duct'],'38':['Water and waste','toilet lavatory potable'],'39':['Electrical panels and components','circuit breaker relay'],'46':['Systems integration and display','avionics screen'],'49':['Airborne auxiliary power','apu']}],
  ['Structures',{'51':['Structures','sheet metal rivet corrosion repair'],'52':['Doors','canopy hatch'],'53':['Fuselage','frame skin stringer'],'54':['Nacelles and pylons','engine compartment mount'],'55':['Stabilizers','tail fin elevator'],'56':['Windows','windshield'],'57':['Wings','spar rib']}],
  ['Propeller and rotors',{'61':['Propellers','blade governor pitch'],'65':['Rotors','main rotor tail rotor blade hub helicopter'],'66':['Powertrain','gearbox transmission drive shaft helicopter'],'67':['Rotor flight controls','cyclic collective swashplate helicopter']}],
@@ -434,19 +440,21 @@ const GROUPS=[
 const CH=Object.assign({},...GROUPS.map(g=>g[1]));
 
 // Read the library list
-const docs=[],fleet=[];
+let docs=[];const fleet=[];
+const knowChapter=n=>{if(!CH[n]){CH[n]=['Chapter '+n,''];GROUPS[4][1][n]=CH[n]}};
 let plane='',kind='';
 for(const raw of $('data').textContent.split('\n')){
   const line=raw.trim(); if(!line)continue;
   if(line[0]==='@'){[plane,kind]=line.slice(1).split('|').map(s=>s.trim());if(!fleet.includes(plane))fleet.push(plane);continue}
   const [c,t,id]=line.split('|').map(s=>s.trim()); if(!id)continue;
   const ch=c==='*'?[]:c.split(',').map(s=>s.trim().padStart(2,'0'));
-  for(const n of ch)if(!CH[n]){CH[n]=['Chapter '+n,''];GROUPS[4][1][n]=CH[n]}
+  ch.forEach(knowChapter);
   docs.push({plane,kind,ch,id,title:t||(CH[ch[0]]||[''])[0]});
 }
-const chapters=Object.keys(CH).filter(n=>docs.some(d=>d.ch.includes(n))).sort();
+let chapters;
+const tally=()=>{chapters=Object.keys(CH).filter(n=>docs.some(d=>d.ch.includes(n))).sort();$('count').textContent=docs.length+' PDFs across '+chapters.length+' ATA chapters.'};
 const short=p=>p.replace(/^(Boeing|Pilatus|Sikorsky|Cessna|Robinson) /,'');
-$('count').textContent=docs.length+' PDFs across '+chapters.length+' ATA chapters.';
+tally();
 
 // Remembered aircraft choice
 let pick='';
@@ -454,11 +462,13 @@ try{pick=sessionStorage.getItem('plane')||''}catch{}
 if(!fleet.includes(pick))pick='';
 const mine=d=>!pick||d.plane===pick;
 
-const names=['',...fleet.filter(f=>f!=='General')];
-$('fleet').append(...names.map(f=>{
+let names;
+const planesBar=()=>{names=['',...fleet.filter(f=>f!=='General')];
+$('fleet').replaceChildren(...names.map(f=>{
   const b=el('button',{type:'button',textContent:f||'All aircraft'});
   b.onclick=()=>{pick=f;try{sessionStorage.setItem('plane',f)}catch{}home()};
-  return b}));
+  return b}))};
+planesBar();
 
 const docLink=(d,sub)=>el('a',{className:'doc',href:'#doc-'+d.id},d.title,el('small',{textContent:sub}));
 const norm=s=>s.toLowerCase();
@@ -550,6 +560,23 @@ $('back2').onclick=()=>{$('reader').classList.remove('open');show(null)};
 $('find').oninput=home;
 addEventListener('hashchange',route);
 route();
+
+// Bring in what is in the Drive folders now. If it cannot be reached, the built-in list stays.
+if(LIVE_LIST)fetch(LIVE_LIST).then(x=>x.json()).then(live=>{
+  const known=new Map(docs.map(d=>[d.id,d])),now=[];
+  for(const f of live.files){
+    if(!/^[\w-]{20,}$/.test(f.id))continue;
+    const k=known.get(f.id),ch=(f.ch||[]).filter(c=>/^\d\d$/.test(c));ch.forEach(knowChapter);
+    now.push(k?{...k,ch:live.complete?ch:k.ch}:{plane:String(f.plane),kind:String(f.kind),ch,id:f.id,title:String(f.title)});
+  }
+  if(!now.length)return;
+  docs=live.complete?now:[...docs,...now.filter(d=>!known.has(d.id))];
+  const rank=new Map([...known.keys()].map((id,i)=>[id,i]));
+  docs.sort((a,b)=>(rank.get(a.id)??1e6)-(rank.get(b.id)??1e6)||a.plane.localeCompare(b.plane)||a.kind.localeCompare(b.kind)||a.title.localeCompare(b.title,undefined,{numeric:true}));
+  for(const d of docs)if(!fleet.includes(d.plane))fleet.splice(fleet.includes('General')?fleet.indexOf('General'):fleet.length,0,d.plane);
+  tally();planesBar();
+  if(!$('home').hidden){if(/^#(ata|doc)-/.test(location.hash))route();else home()}
+}).catch(()=>{});
 
 // Background: circuit traces carrying electric pulses, with aircraft flying over them
 const cv=$('pulse'),cx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)');
